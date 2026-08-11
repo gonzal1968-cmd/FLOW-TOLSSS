@@ -130,7 +130,7 @@ async function sairDeGrupos(interaction, token) {
 
     const { sendLogEmbed } = require('../Eventos/logsManager');
     if (interaction.guildId) {
-        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Sair de Grupos');
+        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Salir de Grupos');
     }
 }
 

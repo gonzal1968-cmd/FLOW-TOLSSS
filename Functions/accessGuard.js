@@ -16,7 +16,7 @@ function getAccessBlock(userId) {
         return `Acesso negado no ${BRAND}.`;
     }
     if (isMaintenanceActive() && !isOwner(userId)) {
-        return `${BRAND} em manutenção. Tente mais tarde.`;
+        return `${BRAND} em mantenimiento. Tente mais tarde.`;
     }
     return null;
 }

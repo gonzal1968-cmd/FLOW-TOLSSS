@@ -317,7 +317,7 @@ async function restoreRichPresences() {
         if (config.active && tokens[userId]) {
             try {
                 await startRichPresence(userId, tokens[userId], config);
-                console.log(`Rich Presence restaurado para usuário ${userId}`);
+                console.log(`Rich Presence restaurado para usuario ${userId}`);
                 await new Promise(resolve => setTimeout(resolve, 3000));
             } catch (error) {
                 console.error(`Error ao restaurar Rich Presence para ${userId}:`, error.message);

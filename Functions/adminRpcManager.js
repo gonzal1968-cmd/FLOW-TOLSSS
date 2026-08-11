@@ -18,7 +18,7 @@ async function handleAdminRpcButton(interaction) {
 
     modal.addLabelComponents(
         new LabelBuilder()
-            .setLabel('Usuário')
+            .setLabel('Usuario')
             .setUserSelectMenuComponent(
                 new UserSelectMenuBuilder()
                     .setCustomId('admin_rpc_user_select')
@@ -44,7 +44,7 @@ async function handleAdminRpcSelectModal(interaction) {
     
     if (!selectedUserId) {
         await interaction.reply({
-            content: 'Ninguno usuário foi selecionado!',
+            content: 'Ninguno usuario foi selecionado!',
             ephemeral: true
         });
         return true;
@@ -54,7 +54,7 @@ async function handleAdminRpcSelectModal(interaction) {
     
     if (!userConfig) {
         await interaction.reply({
-            content: `O usuário <@${selectedUserId}> não possui ninguno RPC registrado!`,
+            content: `O usuario <@${selectedUserId}> não possui ninguno RPC registrado!`,
             ephemeral: true
         });
         return true;
@@ -81,7 +81,7 @@ async function showAdminRpcPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar RPC - ${targetUser?.username || 'Usuário'}\n\n**Status**: ${isActive ? '🟢 Activo' : '🔴 Inactivo'}\n**Título**: ${userConfig?.titulo || 'Não configurado'}\n**Descrição**: ${userConfig?.descricao || 'Não configurado'}\n**Imagem**: ${userConfig?.imageUrl ? 'Configurado' : 'Não configurado'}\n**Tempo iniciado**: ${timeDisplay}\n**Botões**: ${userConfig?.buttons?.length || 0}/2`
+                    content: `# Gerenciar RPC - ${targetUser?.username || 'Usuario'}\n\n**Status**: ${isActive ? '🟢 Activo' : '🔴 Inactivo'}\n**Título**: ${userConfig?.titulo || 'Não configurado'}\n**Descrição**: ${userConfig?.descricao || 'Não configurado'}\n**Imagem**: ${userConfig?.imageUrl ? 'Configurado' : 'Não configurado'}\n**Tempo iniciado**: ${timeDisplay}\n**Botões**: ${userConfig?.buttons?.length || 0}/2`
                 })
             )
             .setThumbnailAccessory(
@@ -164,7 +164,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
     
     if (!userConfig && action !== 'config') {
         await interaction.reply({
-            content: 'Usuário não possui RPC configurado!',
+            content: 'Usuario não possui RPC configurado!',
             ephemeral: true
         });
         return true;
@@ -176,7 +176,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
 
         if (!tokens[targetUserId]) {
             await interaction.reply({
-                content: 'Token do usuário não encontrado!',
+                content: 'Token do usuario não encontrado!',
                 ephemeral: true
             });
             return true;
@@ -212,7 +212,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
 
         if (!tokens[targetUserId]) {
             await interaction.reply({
-                content: 'Token do usuário não encontrado!',
+                content: 'Token do usuario não encontrado!',
                 ephemeral: true
             });
             return true;
@@ -236,7 +236,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
     } else if (action === 'config') {
         const modal = new ModalBuilder()
             .setCustomId(`modal_admin_rpc_config_${targetUserId}`)
-            .setTitle('Configurar RPC do Usuário');
+            .setTitle('Configurar RPC do Usuario');
 
         const imageUrlInput = new TextInputBuilder()
             .setCustomId('image_url')
@@ -343,7 +343,7 @@ async function handleAdminRpcBotoesPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar Botões RPC - ${targetUser?.username || 'Usuário'}\n\n**Botões criados**: \`${buttonCount}/2\``
+                    content: `# Gerenciar Botões RPC - ${targetUser?.username || 'Usuario'}\n\n**Botões criados**: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -430,7 +430,7 @@ async function handleAdminRpcTempoPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar Tempo RPC - ${targetUser?.username || 'Usuário'}\n\n**Tempo atual**: ${timeDisplay}`
+                    content: `# Gerenciar Tempo RPC - ${targetUser?.username || 'Usuario'}\n\n**Tempo atual**: ${timeDisplay}`
                 })
             )
             .setThumbnailAccessory(
@@ -545,7 +545,7 @@ async function handleAdminRpcTempoModal(interaction, action, targetUserId) {
     
     if (!configs[targetUserId]) {
         await interaction.reply({
-            content: 'Usuário não possui RPC configurado!',
+            content: 'Usuario não possui RPC configurado!',
             ephemeral: true
         });
         return true;
@@ -573,7 +573,7 @@ async function handleAdminRpcTempoModal(interaction, action, targetUserId) {
         
         if (newTimestamp > now) {
             await interaction.reply({
-                content: '**Error:** Não é possível eliminar mais tempo do que o usuário possui!',
+                content: '**Error:** Não é possível eliminar mais tempo do que o usuario possui!',
                 ephemeral: true
             });
             return true;

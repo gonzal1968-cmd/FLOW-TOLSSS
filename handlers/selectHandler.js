@@ -54,7 +54,7 @@ async function handlePainelSelect(interaction) {
     if (isFerramentaEmManutencao(value) && !isOwner) {
         const replyMethod = interaction.deferred ? 'editReply' : 'reply';
         await interaction[replyMethod]({
-            content: 'Essa Herramienta está em manutenção!\n-# Espere Finalizar a manutenção, para utilizar.',
+            content: '¡Esta herramienta está en mantenimiento!\n-# Espere Finalizar a mantenimiento, para utilizar.',
             ephemeral: true
         });
         return true;

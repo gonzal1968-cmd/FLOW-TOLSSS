@@ -116,7 +116,7 @@ async function executeBump(userId, token, config) {
         await channel.sendSlash(BUMP_BOT_ID, 'bump');
         updateBumpTimestamps(userId);
         
-        console.log(`Bump executado com éxito para usuário ${userId}`);
+        console.log(`Bump executado com éxito para usuario ${userId}`);
     } catch (error) {
         const client = userClients.get(userId);
         if (client) {
@@ -217,7 +217,7 @@ async function restoreAutoBumps() {
 
         const token = tokens[userId];
         if (!token) {
-            console.log(`Token não encontrado para usuário ${userId}`);
+            console.log(`Token não encontrado para usuario ${userId}`);
             setAutoBumpActive(userId, false);
             failed++;
             continue;
@@ -234,7 +234,7 @@ async function restoreAutoBumps() {
                 const timeout = setTimeout(async () => {
                     try {
                         await startAutoBump(userId, token, config);
-                        console.log(`Auto Bump iniciado para usuário ${userId}`);
+                        console.log(`Auto Bump iniciado para usuario ${userId}`);
                     } catch (error) {
                         console.error(`Error ao iniciar bump atrasado para ${userId}:`, error.message);
                         setAutoBumpActive(userId, false);
@@ -252,7 +252,7 @@ async function restoreAutoBumps() {
             } else {
                 await startAutoBump(userId, token, config);
                 restored++;
-                console.log(`Auto Bump restaurado para usuário ${userId}`);
+                console.log(`Auto Bump restaurado para usuario ${userId}`);
             }
         } catch (error) {
             console.error(`Error ao restaurar Auto Bump para ${userId}:`, error.message);

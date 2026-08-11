@@ -56,8 +56,8 @@ async function handleBlacklistAdicionarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do Usuário')
-                .setPlaceholder('Insira o ID do usuário')
+                .setLabel('ID do Usuario')
+                .setPlaceholder('Insira o ID do usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -76,8 +76,8 @@ async function handleBlacklistRemoverButton(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do Usuário')
-                .setPlaceholder('Insira o ID do usuário')
+                .setLabel('ID do Usuario')
+                .setPlaceholder('Insira o ID do usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -92,7 +92,7 @@ async function handleBlacklistVerButton(interaction) {
 
     if (users.length === 0) {
         await interaction.reply({
-            content: 'Ninguno usuário na blacklist.',
+            content: 'Ninguno usuario na blacklist.',
             ephemeral: true
         });
         return true;
@@ -103,7 +103,7 @@ async function handleBlacklistVerButton(interaction) {
     const attachment = new AttachmentBuilder(buffer, { name: 'blacklist.txt' });
 
     await interaction.reply({
-        content: `**${users.length} usuários na blacklist**`,
+        content: `**${users.length} usuarios na blacklist**`,
         files: [attachment],
         ephemeral: true
     });
@@ -122,12 +122,12 @@ async function handleBlacklistAdicionarModal(interaction) {
 
     if (added) {
         await interaction.followUp({
-            content: `Usuário \`${userId}\` adicionado à banlist.`,
+            content: `Usuario \`${userId}\` adicionado à banlist.`,
             ephemeral: true
         });
     } else {
         await interaction.followUp({
-            content: `Usuário \`${userId}\` já está na banlist.`,
+            content: `Usuario \`${userId}\` já está na banlist.`,
             ephemeral: true
         });
     }
@@ -146,12 +146,12 @@ async function handleBlacklistRemoverModal(interaction) {
 
     if (removed) {
         await interaction.followUp({
-            content: `Usuário \`${userId}\` removido da banlist.`,
+            content: `Usuario \`${userId}\` removido da banlist.`,
             ephemeral: true
         });
     } else {
         await interaction.followUp({
-            content: `Usuário \`${userId}\` não está na banlist.`,
+            content: `Usuario \`${userId}\` não está na banlist.`,
             ephemeral: true
         });
     }

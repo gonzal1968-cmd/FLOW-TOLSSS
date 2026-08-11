@@ -49,7 +49,7 @@ async function sairDeServidores(interaction, token, servidoresImunes = [], delet
                 console.error(`Resposta: ${errorBody}`);
 
                 if (deleteResponse.status === 400) {
-                    console.error('Error 400: Verifique se o token está correto e se o usuário está realmente no servidor');
+                    console.error('Error 400: Verifique se o token está correto e se o usuario está realmente no servidor');
                 }
 
                 return { success: false, action: 'left' };

@@ -26,7 +26,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
     console.log('=== INICIANDO CLONAGEM ===');
     console.log('Options recebidas:', options);
     console.log('Clonar Roles:', clonarCargos);
-    console.log('Clonar Canais:', clonarCanais);
+    console.log('Clonar Canales:', clonarCanais);
     console.log('Clonar Emojis:', clonarEmojis);
     console.log('Excluir Existentes:', excluirExistentes);
 
@@ -242,7 +242,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
         }
     }
     if (clonarCanais && excluirExistentes) {
-        await updateStatus('**Deletando canais existentes...**');
+        await updateStatus('**Deletando canales existentes...**');
 
         const existingChannelsResponse = await fetch(`${baseUrl}/guilds/${servidorDestinoId}/channels`, { headers, signal: abortController.signal });
         if (existingChannelsResponse.ok) {
@@ -272,12 +272,12 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
     }
     const categoryMap = {};
     if (clonarCanais) {
-        await updateStatus('**Clonando canais...**');
+        await updateStatus('**Clonando canales...**');
 
         const channelsResponse = await fetch(`${baseUrl}/guilds/${servidorOrigemId}/channels`, { headers, signal: abortController.signal });
         
         if (!channelsResponse.ok) {
-            throw new Error(`Error ao buscar canais do servidor de origem. Status: ${channelsResponse.status}`);
+            throw new Error(`Error ao buscar canales do servidor de origem. Status: ${channelsResponse.status}`);
         }
         
         const channels = (await channelsResponse.json()).sort((a, b) => a.position - b.position);
@@ -567,7 +567,7 @@ async function handleClonarServidorModal(interaction) {
         
         let clonagemInfo = [];
         if (options.clonarCargos) clonagemInfo.push('-# **Roles**');
-        if (options.clonarCanais) clonagemInfo.push('-# **Canais**');
+        if (options.clonarCanais) clonagemInfo.push('-# **Canales**');
         if (options.clonarEmojis) clonagemInfo.push('-# **Emojis**');
         
         const excluirInfo = options.excluirExistentes ? 'Sim, deletar conteúdo existente' : 'Não, manter conteúdo existente';
@@ -690,7 +690,7 @@ async function handleConfirmarClonagemButton(interaction) {
 
 async function handleCancelarClonagemButton(interaction) {
     await interaction.update({
-        content: 'Operação cancelada pelo usuário.',
+        content: 'Operação cancelada pelo usuario.',
         embeds: [],
         components: []
     });
@@ -738,19 +738,19 @@ async function handleClonarServidorButton(interaction) {
                                 .setLabel('Solo Roles')
                                 .setValue('apenas_cargos'),
                             new StringSelectMenuOptionBuilder()
-                                .setLabel('Solo Canais')
+                                .setLabel('Solo Canales')
                                 .setValue('apenas_canais'),
                             new StringSelectMenuOptionBuilder()
                                 .setLabel('Solo Emojis')
                                 .setValue('apenas_emojis'),
                             new StringSelectMenuOptionBuilder()
-                                .setLabel('Roles + Canais')
+                                .setLabel('Roles + Canales')
                                 .setValue('cargos_canais'),
                             new StringSelectMenuOptionBuilder()
                                 .setLabel('Roles + Emojis')
                                 .setValue('cargos_emojis'),
                             new StringSelectMenuOptionBuilder()
-                                .setLabel('Canais + Emojis')
+                                .setLabel('Canales + Emojis')
                                 .setValue('canais_emojis')
                         )
                 )
@@ -758,7 +758,7 @@ async function handleClonarServidorButton(interaction) {
         .addLabelComponents(
             new LabelBuilder()
                 .setLabel('Deseja Excluir as coisas do server atual?')
-                .setDescription('Ex: Roles, Canais, Emojis, etc...')
+                .setDescription('Ex: Roles, Canales, Emojis, etc...')
                 .setStringSelectMenuComponent(
                     new StringSelectMenuBuilder()
                         .setCustomId('excluir_existentes')

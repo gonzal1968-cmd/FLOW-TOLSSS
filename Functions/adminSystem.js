@@ -29,7 +29,7 @@ function statsLines() {
         `**Keys disponíveis** · \`${s.keysAvailable}\``,
         `**Keys usadas** · \`${s.keysRedeemed}\``,
         `**Keys revogadas** · \`${s.keysRevoked}\``,
-        `**Usuários ativos** · \`${s.usersActive}\``,
+        `**Usuarios ativos** · \`${s.usersActive}\``,
         `**Planos expirados (hist.)** · \`${s.usersExpired}\``
     ].join('\n');
 }
@@ -48,7 +48,7 @@ function createAdminHub(interaction) {
             '### Visão geral',
             statsLines(),
             '',
-            '-# Keys, usuários e manutenção em um só lugar.'
+            '-# Keys, usuarios e mantenimiento em um só lugar.'
         ].join('\n')
     );
     addDivider(container);
@@ -59,7 +59,7 @@ function createAdminHub(interaction) {
                 emoji: emojiOr('keySystem', '🎟️'),
                 style: BTN.GREEN
             }),
-            navButton('admin_users_hub', 'Usuários', {
+            navButton('admin_users_hub', 'Usuarios', {
                 emoji: emojiOr('user', '👥'),
                 style: BTN.BLUE
             }),
@@ -106,7 +106,7 @@ function createAdminKeysPanel(interaction) {
             '',
             `**Disponíveis** · \`${available}\``,
             `**No banco** · \`${total}\``,
-            `**Usuários ativos** · \`${keys.getPlanosAtivos()}\``,
+            `**Usuarios ativos** · \`${keys.getPlanosAtivos()}\``,
             '',
             '**Formato** `FLOW-XXXX-XXXX-XXXX`',
             'Cada key tem tipo, duración, rol, usos e lote.',
@@ -157,10 +157,10 @@ function createAdminUsersPanel(interaction) {
     const users = keys.listActiveUsers();
     const preview = users.slice(0, 8).map((u, i) =>
         `\`${i + 1}.\` <@${u.userId}> · expira <t:${Math.floor(u.expiresAt / 1000)}:R> · \`${u.remainingLabel}\``
-    ).join('\n') || '_Nenhum usuário activo._';
+    ).join('\n') || '_Nenhum usuario activo._';
 
     const container = createBaseContainer();
-    addTitle(container, `${BRAND} · Usuários`);
+    addTitle(container, `${BRAND} · Usuarios`);
     addText(
         container,
         [
@@ -324,13 +324,13 @@ async function showLookupKeyModal(interaction) {
 async function showLookupUserModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_lookup_user')
-        .setTitle('Flow · Buscar Usuário');
+        .setTitle('Flow · Buscar Usuario');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuário')
+                .setLabel('ID do usuario')
                 .setStyle(TextInputStyle.Short)
                 .setPlaceholder('ID numérico do Discord')
                 .setRequired(true)
@@ -349,7 +349,7 @@ async function showExtendUserModal(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuário')
+                .setLabel('ID do usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         ),
@@ -375,7 +375,7 @@ async function showRemoveUserModal(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuário')
+                .setLabel('ID do usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -455,7 +455,7 @@ async function handleLookupKeyModal(interaction) {
     const code = interaction.fields.getTextInputValue('key_code').trim();
     const k = keys.getKeyByCode(code);
     if (!k) {
-        await interaction.reply({ content: 'Key não encontrada.', ephemeral: true });
+        await interaction.reply({ content: 'Key no encontrada.', ephemeral: true });
         return true;
     }
 
@@ -488,7 +488,7 @@ async function handleLookupUserModal(interaction) {
     const all = keys.listAllUsers().find(u => u.userId === userId);
 
     if (!plan && !all) {
-        await interaction.reply({ content: 'Usuário sem plan no sistema.', ephemeral: true });
+        await interaction.reply({ content: 'Usuario sem plan no sistema.', ephemeral: true });
         return true;
     }
 
@@ -499,7 +499,7 @@ async function handleLookupUserModal(interaction) {
 
     await interaction.reply({
         content: [
-            `**Usuário** · <@${p.userId}> (\`${p.userId}\`)`,
+            `**Usuario** · <@${p.userId}> (\`${p.userId}\`)`,
             `**Status** · ${p.active ? '`Activo`' : '`Expirado`'}`,
             `**Tipo** · \`${p.planType}\``,
             `**Cargo** · ${p.roleId ? `<@&${p.roleId}>` : '`—`'}`,
@@ -552,7 +552,7 @@ async function exportAvailableKeys(interaction) {
 async function exportUsers(interaction) {
     const users = keys.listActiveUsers();
     if (!users.length) {
-        await interaction.reply({ content: 'Ninguno usuário activo.', ephemeral: true });
+        await interaction.reply({ content: 'Ninguno usuario activo.', ephemeral: true });
         return true;
     }
     const text = users.map(u =>
@@ -560,7 +560,7 @@ async function exportUsers(interaction) {
     ).join('\n');
     const file = new AttachmentBuilder(Buffer.from(text, 'utf8'), { name: 'flow-users-ativos.txt' });
     await interaction.reply({
-        content: `**${users.length}** usuários ativos exportados.`,
+        content: `**${users.length}** usuarios ativos exportados.`,
         files: [file],
         ephemeral: true
     });

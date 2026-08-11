@@ -21,7 +21,7 @@ async function handleAiServerCreatorSelect(interaction) {
     const promptInput = new TextInputBuilder()
         .setCustomId('server_prompt')
         .setLabel('Descreva o servidor que tú quer criar')
-        .setPlaceholder('Ex: Um servidor de jogos com canais de voz, texto e categorías organizadas')
+        .setPlaceholder('Ex: Um servidor de jogos com canales de voz, texto e categorías organizadas')
         .setStyle(TextInputStyle.Paragraph)
         .setRequired(true);
 
@@ -41,19 +41,19 @@ async function handleAiServerCreatorModal(interaction) {
 
     try {
         const systemPrompt = `Tú é um assistente especializado em criar estruturas de servidores Discord. 
-Baseado na descrição do usuário, crie uma estructura de servidor organizada com categorías, canais e cargos.
+Baseado na descrição do usuario, crie uma estructura de servidor organizada com categorías, canales e cargos.
 
 REGRAS IMPORTANTES:
 1. Use solo texto simples, sem markdown
 2. Formato: 
    - "🎭 CARGO: nome-do-rol" para cargos
    - "📁 CATEGORIA" para categorías
-   - "# canal-nome" para canais de texto
-   - "🔊 Canal de Voz" para canais de voz
+   - "# canal-nome" para canales de texto
+   - "🔊 Canal de Voz" para canales de voz
 3. Seja organizado e lógico
-4. Máximo de 50 canais no total
+4. Máximo de 50 canales no total
 5. Mínimo de 2 categorías
-6. Cada categoria deve ter pelo menos 2 canais
+6. Cada categoria deve ter pelo menos 2 canales
 7. Crie pelo menos 3 cargos relevantes para o servidor
 
 Exemplo de formato:
@@ -71,7 +71,7 @@ Exemplo de formato:
 # memes
 🔊 Voz Geral
 
-Agora crie a estructura baseada na descrição do usuário.`;
+Agora crie a estructura baseada na descrição do usuario.`;
 
         const completion = await openai.chat.completions.create({
             model: 'gpt-4o',
@@ -243,7 +243,7 @@ async function handleAiServerConfirmar(interaction) {
             new SectionBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder({
-                        content: `# Processando Estructura...\n\nCargos analisados!\nCategorias analisadas!\nAnalisando canais...`
+                        content: `# Processando Estructura...\n\nCargos analisados!\nCategorias analisadas!\nAnalisando canales...`
                     })
                 )
                 .setThumbnailAccessory(
@@ -482,7 +482,7 @@ async function handleAiServerCriarConta(interaction) {
             new SectionBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder({
-                        content: `# Criando Servidor...\n\nConectado!\nServidor criado!\nCargos criados!\nCriando canais...`
+                        content: `# Criando Servidor...\n\nConectado!\nServidor criado!\nCargos criados!\nCriando canales...`
                     })
                 )
                 .setThumbnailAccessory(
@@ -546,7 +546,7 @@ async function handleAiServerCriarConta(interaction) {
             new SectionBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder({
-                        content: `# Servidor Criado com Éxito!\n\n**Nome:** ${serverName}\n**ID:** ${guild.id}\n\n-# Todos os canais, categorías e cargos foram criados!`
+                        content: `# Servidor Criado com Éxito!\n\n**Nome:** ${serverName}\n**ID:** ${guild.id}\n\n-# Todos os canales, categorías e cargos foram criados!`
                     })
                 )
                 .setThumbnailAccessory(
@@ -611,7 +611,7 @@ async function handleAiServerAperfeicoar(interaction) {
     const feedbackInput = new TextInputBuilder()
         .setCustomId('feedback_prompt')
         .setLabel('O que tú quer mudar ou adicionar?')
-        .setPlaceholder('Ex: Adicionar mais canais de voz, eliminar categoria X, etc.')
+        .setPlaceholder('Ex: Adicionar mais canales de voz, eliminar categoria X, etc.')
         .setStyle(TextInputStyle.Paragraph)
         .setRequired(true);
 
@@ -641,7 +641,7 @@ async function handleAiServerAperfeicoarModal(interaction) {
 
     try {
         const systemPrompt = `Tú é um assistente especializado em criar estruturas de servidores Discord. 
-Tú já criou uma estructura anteriormente. Agora o usuário quer fazer ajustes.
+Tú já criou uma estructura anteriormente. Agora o usuario quer fazer ajustes.
 
 ESTRUTURA ATUAL:
 ${config.structure}
@@ -651,14 +651,14 @@ REGRAS IMPORTANTES:
 2. Formato: 
    - "🎭 CARGO: nome-do-rol" para cargos
    - "📁 CATEGORIA" para categorías
-   - "# canal-nome" para canais de texto
-   - "🔊 Canal de Voz" para canais de voz
+   - "# canal-nome" para canales de texto
+   - "🔊 Canal de Voz" para canales de voz
 3. Seja organizado e lógico
-4. Máximo de 50 canais no total
-5. Aplique as mudanças solicitadas pelo usuário
+4. Máximo de 50 canales no total
+5. Aplique as mudanças solicitadas pelo usuario
 6. Mantenha os cargos se não forem mencionados
 
-Agora ajuste a estructura baseado no feedback do usuário.`;
+Agora ajuste a estructura baseado no feedback do usuario.`;
 
         const completion = await openai.chat.completions.create({
             model: 'gpt-4o',

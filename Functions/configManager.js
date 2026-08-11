@@ -30,9 +30,9 @@ function createGerenciarToolsPanel(interaction) {
         [
             `-# Olá **${interaction.user.username}**`,
             '',
-            `**Manutenção** · ${isActive ? '`Activa`' : '`Desligada`'}`,
+            `**Mantenimiento** · ${isActive ? '`Activa`' : '`Desligada`'}`,
             `**Tools** · \`${availableTools}\``,
-            `**Em manutenção** · \`${toolsInMaintenance}/${availableTools}\``
+            `**Em mantenimiento** · \`${toolsInMaintenance}/${availableTools}\``
         ].join('\n')
     );
     addDivider(container);
@@ -41,7 +41,7 @@ function createGerenciarToolsPanel(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('toggle_manutencao')
-                .setLabel(isActive ? 'Desligar Manutenção' : 'Ligar Manutenção')
+                .setLabel(isActive ? 'Desligar Mantenimiento' : 'Ligar Mantenimiento')
                 .setStyle(isActive ? 2 : 3) // gray / green
         )
     );
@@ -51,12 +51,12 @@ function createGerenciarToolsPanel(interaction) {
 
     const selectMenu = new StringSelectMenuBuilder()
         .setCustomId('gerenciar_ferramenta_manutencao')
-        .setPlaceholder('Tool para manutenção...')
+        .setPlaceholder('Tool para mantenimiento...')
         .addOptions(
             herramientas.map(f =>
                 new StringSelectMenuOptionBuilder()
                     .setLabel(f.label)
-                    .setDescription(ferramentasEmManutencao.includes(f.id) ? 'Em manutenção' : f.description)
+                    .setDescription(ferramentasEmManutencao.includes(f.id) ? 'Em mantenimiento' : f.description)
                     .setValue(f.id)
             )
         );

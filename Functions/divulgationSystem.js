@@ -178,7 +178,7 @@ function createMainPanelContainer(interaction, config) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Sistema de Divulgação\n\n> Configure todas as funções, antes de poder iniciar uma divulgação.\n\n**Tokens Cadastrados**\n-# Tokens: \`${tokensCount}\`\n**Cargo**\n${cargoStatus}\n**Servidor Alvo**\n${servidorStatus}\n**Mensaje**\n${mensagemStatus}`
+                    content: `# Sistema de Divulgación\n\n> Configure todas as funções, antes de poder iniciar uma divulgação.\n\n**Tokens Cadastrados**\n-# Tokens: \`${tokensCount}\`\n**Cargo**\n${cargoStatus}\n**Servidor Alvo**\n${servidorStatus}\n**Mensaje**\n${mensagemStatus}`
                 })
             )
             .setThumbnailAccessory(
@@ -335,7 +335,7 @@ async function iniciarDivulgacao(interaction, tokens, servidorAlvoId, cargoAlvoI
             const config = getUserDivulgacaoConfig(userId);
             if (!config || !config.activo) {
                 await interaction.editReply({
-                    content: `Divulgação interrompida!\nÚltima DM: \`${membro.username}\`\nEnviados: \`${enviados}/${membrosAlvo.length}\``,
+                    content: `Divulgación interrompida!\nÚltima DM: \`${membro.username}\`\nEnviados: \`${enviados}/${membrosAlvo.length}\``,
                     components: []
                 });
                 clearUserTemporario(userId);
@@ -447,7 +447,7 @@ async function iniciarDivulgacao(interaction, tokens, servidorAlvoId, cargoAlvoI
                         addUserToTemporario(userId, membro.id);
 
                         await interaction.editReply({
-                            content: `**Divulgação iniciada!**\n\nÚltima DM: \`${membro.username}\`\nEnviados: \`${enviados}/${membrosAlvo.length}\`\nToken atual: \`${tokenAtualIndex + 1}/${tokensValidos.length}\``,
+                            content: `**Divulgación iniciada!**\n\nÚltima DM: \`${membro.username}\`\nEnviados: \`${enviados}/${membrosAlvo.length}\`\nToken atual: \`${tokenAtualIndex + 1}/${tokensValidos.length}\``,
                             components: [
                                 {
                                     type: 1,
@@ -478,13 +478,13 @@ async function iniciarDivulgacao(interaction, tokens, servidorAlvoId, cargoAlvoI
         removeExecution(userId, 'divulgacao');
 
         await interaction.editReply({
-            content: `Divulgação concluída!\n\nMensagens enviadas: ${enviados}\nFalhas: ${membrosAlvo.length - enviados}`,
+            content: `Divulgación concluída!\n\nMensagens enviadas: ${enviados}\nFalhas: ${membrosAlvo.length - enviados}`,
             components: []
         });
 
         const { sendLogEmbed } = require('../Eventos/logsManager');
         if (interaction.guildId) {
-            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Sistema de Divulgação');
+            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Sistema de Divulgación');
         }
 
     } catch (error) {
@@ -622,7 +622,7 @@ async function handleDivulgacaoContentModal(interaction) {
 async function handleDivulgacaoConfigurarButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_divulgacao_configurar')
-        .setTitle('Configurar Sistema de Divulgação')
+        .setTitle('Configurar Sistema de Divulgación')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
@@ -718,16 +718,16 @@ async function handleDivulgacaoVoltarFuncoesButton(interaction) {
         .addOptions(
             new StringSelectMenuOptionBuilder().setLabel('Limpiar DMs').setDescription('Limpa todas as DMs abertas').setValue('limpar_dms').setEmoji(`${Emojis.get(`limpiar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Sair de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Salir de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Sair de Servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Eliminar Amizades').setDescription('Eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Clonar Site').setDescription('Clona um site a partir de la URL').setValue('clonar_site').setEmoji(`${Emojis.get(`site`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Limpiar Servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpeza`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Farm Call').setDescription('Entra em um canal de voz para farmar call').setValue('farm_call').setEmoji(`${Emojis.get(`conectar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Flodar Canais').setDescription('Envia mensajes em masa nos canais').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Flood de Canales').setDescription('Envia mensajes em masa nos canales').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Extrair Mensajes').setDescription('Extrai mensajes de um canal para outro').setValue('extrair_mensagens').setEmoji(`${Emojis.get(`extrair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Alternar Status').setDescription('Alterna entre múltiplos status').setValue('alternar_status').setEmoji(`${Emojis.get(`alternar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Divulgação').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Divulgación').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Backup Mensajes').setDescription('Gera transcript de mensajes da DM').setValue('backup_mensagens').setEmoji(`${Emojis.get(`backup`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Rich Presence').setDescription('Configure seu status personalizado com RPC').setValue('rich_presence').setEmoji(`${Emojis.get(`rich`)}`),
@@ -786,16 +786,16 @@ async function handleDivulgacaoVoltarButton(interaction) {
         .addOptions(
             new StringSelectMenuOptionBuilder().setLabel('Limpiar DMs').setDescription('Limpa todas as DMs abertas').setValue('limpar_dms').setEmoji(`${Emojis.get(`limpiar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Sair de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Salir de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Sair de Servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Eliminar Amizades').setDescription('Eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Clonar Site').setDescription('Clona um site a partir de la URL').setValue('clonar_site').setEmoji(`${Emojis.get(`site`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Limpiar Servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpeza`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Farm Call').setDescription('Entra em um canal de voz para farmar call').setValue('farm_call').setEmoji(`${Emojis.get(`conectar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Flodar Canais').setDescription('Envia mensajes em masa nos canais').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Flood de Canales').setDescription('Envia mensajes em masa nos canales').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Extrair Mensajes').setDescription('Extrai mensajes de um canal para outro').setValue('extrair_mensagens').setEmoji(`${Emojis.get(`extrair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Alternar Status').setDescription('Alterna entre múltiplos status').setValue('alternar_status').setEmoji(`${Emojis.get(`alternar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Divulgação').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Divulgación').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Backup Mensajes').setDescription('Gera transcript de mensajes da DM').setValue('backup_mensagens').setEmoji(`${Emojis.get(`backup`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Rich Presence').setDescription('Configure seu status personalizado com RPC').setValue('rich_presence').setEmoji(`${Emojis.get(`rich`)}`),
@@ -871,7 +871,7 @@ async function handleDivulgacaoEditarMensagemButton(interaction) {
 async function handleDivulgacaoDefinirContentButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_divulgacao_content')
-        .setTitle('Definir Mensaje de Divulgação')
+        .setTitle('Definir Mensaje de Divulgación')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
@@ -897,7 +897,7 @@ async function handleDivulgacaoDefinirContentButton(interaction) {
 async function handleDivulgacaoDefinirEmbedButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_divulgacao_embed')
-        .setTitle('Definir Embed de Divulgação')
+        .setTitle('Definir Embed de Divulgación')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()

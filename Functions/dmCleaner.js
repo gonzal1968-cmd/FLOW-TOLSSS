@@ -63,7 +63,7 @@ async function limparDMs(interaction, token) {
 
     const meResponse = await fetch(`${baseUrl}/users/@me`, { headers });
     if (!meResponse.ok) {
-        throw new Error('Não foi possível buscar informações do usuário.');
+        throw new Error('Não foi possível buscar informações do usuario.');
     }
     const me = await meResponse.json();
     const myId = me.id;
@@ -295,7 +295,7 @@ async function limparDMEspecifica(interaction, token, channelId) {
 
     const meResponse = await fetch(`${baseUrl}/users/@me`, { headers });
     if (!meResponse.ok) {
-        throw new Error('Não foi possível buscar informações do usuário.');
+        throw new Error('Não foi possível buscar informações do usuario.');
     }
     const me = await meResponse.json();
     const myId = me.id;

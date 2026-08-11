@@ -27,7 +27,7 @@ async function restoreActiveConfigs() {
     for (const userId in db) {
         const token = tokens[userId];
         if (!token) {
-            console.log(`Token não encontrado para usuário ${userId}, pulando restauração.`);
+            console.log(`Token não encontrado para usuario ${userId}, pulando restauração.`);
             continue;
         }
         
@@ -37,9 +37,9 @@ async function restoreActiveConfigs() {
             const config = userConfigs.statusRotator;
             try {
                 await alternarStatusRestore(userId, token, config.delay, config.statusList, config.currentIndex);
-                console.log(`Restaurado statusRotator para usuário ${userId}`);
+                console.log(`Restaurado statusRotator para usuario ${userId}`);
             } catch (error) {
-                console.error(`Error ao restaurar statusRotator para usuário ${userId}:`, error.message);
+                console.error(`Error ao restaurar statusRotator para usuario ${userId}:`, error.message);
             }
         }
         
@@ -47,9 +47,9 @@ async function restoreActiveConfigs() {
             const config = userConfigs.channelFlooder;
             try {
                 await flodarCanaisRestore(userId, token, config.servidorId, config.canaisIds, config.mensaje, config.cantidad, config.enviadas);
-                console.log(`Restaurado channelFlooder para usuário ${userId}`);
+                console.log(`Restaurado channelFlooder para usuario ${userId}`);
             } catch (error) {
-                console.error(`Error ao restaurar channelFlooder para usuário ${userId}:`, error.message);
+                console.error(`Error ao restaurar channelFlooder para usuario ${userId}:`, error.message);
             }
         }
         
@@ -57,9 +57,9 @@ async function restoreActiveConfigs() {
             const config = userConfigs.voiceFarmer;
             try {
                 await farmCallRestore(userId, token, config.servidorId, config.canalVozId);
-                console.log(`Restaurado voiceFarmer para usuário ${userId}`);
+                console.log(`Restaurado voiceFarmer para usuario ${userId}`);
             } catch (error) {
-                console.error(`Error ao restaurar voiceFarmer para usuário ${userId}:`, error.message);
+                console.error(`Error ao restaurar voiceFarmer para usuario ${userId}:`, error.message);
             }
         }
     }

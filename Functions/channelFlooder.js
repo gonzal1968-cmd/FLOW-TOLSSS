@@ -178,7 +178,7 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
 
         const { sendLogEmbed } = require('../Eventos/logsManager');
         if (interaction.guildId) {
-            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Flodar Canais');
+            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Flood de Canales');
         }
 
     } catch (error) {
@@ -193,9 +193,9 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
             return;
         }
 
-        console.error('Error ao flodar canais:', error.message);
+        console.error('Error ao flodar canales:', error.message);
         await interaction.editReply({
-            content: 'Error ao flodar canais. Verifique as configurações e tente novamente.'
+            content: 'Error ao flodar canales. Verifique as configurações e tente novamente.'
         });
     }
 }
@@ -314,7 +314,7 @@ async function stopChannelFlooder(userId, servidorId, interaction = null) {
 
         const { sendLogEmbed } = require('../Eventos/logsManager');
         if (interaction && interaction.client && interaction.guildId) {
-            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Flodar Canais');
+            await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Flood de Canales');
         }
 
         return true;
@@ -356,7 +356,7 @@ async function handleFlodarCanaisModal(interaction) {
     } catch (error) {
         console.error(error);
         await interaction.editReply({
-            content: `Error ao flodar canais: ${error.message}`
+            content: `Error ao flodar canales: ${error.message}`
         });
     }
     return true;
@@ -382,7 +382,7 @@ async function handleFlodarCanaisSelect(interaction) {
 
     const modal = new ModalBuilder()
         .setCustomId('modal_flodar_canais')
-        .setTitle('Flodar Canais');
+        .setTitle('Flood de Canales');
 
     const servidorIdInput = new TextInputBuilder()
         .setCustomId('servidor_id')
@@ -393,7 +393,7 @@ async function handleFlodarCanaisSelect(interaction) {
 
     const canaisIdsInput = new TextInputBuilder()
         .setCustomId('canais_ids')
-        .setLabel('ID dos Canais (Opcional)')
+        .setLabel('ID dos Canales (Opcional)')
         .setStyle(TextInputStyle.Short)
         .setPlaceholder('IDs separados por vírgula (ex: 1882,192829)')
         .setRequired(false);

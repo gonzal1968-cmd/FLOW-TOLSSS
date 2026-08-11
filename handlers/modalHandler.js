@@ -118,7 +118,7 @@ async function handlePainelModals(interaction) {
             return true;
         }
         if (isNaN(cantidad) || cantidad < 1) {
-            await interaction.reply({ content: 'Cantidad inválida!', ephemeral: true });
+            await interaction.reply({ content: '¡Cantidad inválida!', ephemeral: true });
             return true;
         }
 

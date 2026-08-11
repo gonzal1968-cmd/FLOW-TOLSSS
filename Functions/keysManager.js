@@ -137,7 +137,7 @@ function parseDuracao(duracao) {
     if (!duracao || typeof duracao !== 'string') return 0;
 
     const lower = duracao.toLowerCase().trim();
-    if (['lifetime', 'vitalicio', 'vitalício', 'perm', 'permanent'].includes(lower)) {
+    if (['lifetime', 'vitalicio', 'vitalicio', 'perm', 'permanent'].includes(lower)) {
         return 100 * 365.25 * 24 * 3600 * 1000; // ~100 anos
     }
 
@@ -159,8 +159,8 @@ function parseDuracao(duracao) {
 
 function formatDuracao(ms) {
     if (!ms || ms <= 0) return '0m';
-    // vitalício approx
-    if (ms >= 50 * 365.25 * 86400000) return 'vitalício';
+    // vitalicio approx
+    if (ms >= 50 * 365.25 * 86400000) return 'vitalicio';
 
     const dias = Math.floor(ms / 86400000);
     const horas = Math.floor((ms % 86400000) / 3600000);
@@ -222,7 +222,7 @@ function createKeys(opts) {
     const roleId = opts.roleId;
     const duracao = opts.duracao || '30d';
     const durationMs = parseDuracao(duracao);
-    if (!roleId) throw new Error('roleId obrigatório');
+    if (!roleId) throw new Error('roleId obligatorio');
     if (durationMs <= 0) throw new Error('Duración inválida');
 
     const keysData = loadKeys();
@@ -230,7 +230,7 @@ function createKeys(opts) {
     const newKeys = [];
     const maxUses = Math.min(Math.max(parseInt(opts.maxUses, 10) || 1, 1), 50);
     const type = opts.type || detectType(duracao);
-    const durationLabel = type === 'vitalicio' ? 'vitalício' : formatDuracao(durationMs);
+    const durationLabel = type === 'vitalicio' ? 'vitalicio' : formatDuracao(durationMs);
     const expiresAt = opts.keyTtlMs ? Date.now() + opts.keyTtlMs : null;
 
     for (let i = 0; i < cantidad; i++) {
@@ -296,7 +296,7 @@ function listKeys(filter = {}) {
 function revokeKey(code, by = null) {
     const keysData = loadKeys();
     const idx = keysData.keys.findIndex(k => k.code === code.trim() || k.code === code.trim().toUpperCase());
-    if (idx === -1) return { success: false, message: 'Key não encontrada.' };
+    if (idx === -1) return { success: false, message: 'Key no encontrada.' };
 
     const key = keysData.keys[idx];
     if (key.status === 'revoked') return { success: false, message: 'Key já estava revogada.' };
@@ -345,7 +345,7 @@ const expirarKeys = purgeAvailableKeys;
 const getKeysAtivas = () => listKeys({ available: true }).length;
 const getPlanosAtivos = () => listActiveUsers().length;
 
-// ─── Planos / Usuários ───────────────────────────────────────────────────────
+// ─── Planos / Usuarios ───────────────────────────────────────────────────────
 
 function listActiveUsers() {
     const now = Date.now();
@@ -440,7 +440,7 @@ function extendUserPlan(userId, durationInput, by = null) {
 function removeUserPlan(userId, by = null, client = null) {
     const data = loadPlanos();
     const idx = data.planos.findIndex(p => p.userId === userId);
-    if (idx === -1) return { success: false, message: 'Usuário sem plan registrado.' };
+    if (idx === -1) return { success: false, message: 'Usuario sem plan registrado.' };
 
     const plan = data.planos[idx];
     data.planos.splice(idx, 1);

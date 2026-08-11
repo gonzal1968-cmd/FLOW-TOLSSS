@@ -21,7 +21,7 @@ async function handlePainelButtons(interaction) {
         const userId = interaction.customId.replace('stop_farm_call_', '');
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuário.',
+                content: 'Tú não pode detener a ejecución de outro usuario.',
                 ephemeral: true
             });
             return true;
@@ -82,7 +82,7 @@ async function handlePainelButtons(interaction) {
         const userId = interaction.customId.replace('stop_status_rotation_', '');
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuário.',
+                content: 'Tú não pode detener a ejecución de outro usuario.',
                 ephemeral: true
             });
             return true;
@@ -112,7 +112,7 @@ async function handlePainelButtons(interaction) {
 
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuário.',
+                content: 'Tú não pode detener a ejecución de outro usuario.',
                 ephemeral: true
             });
             return true;
@@ -222,7 +222,7 @@ async function handlePainelButtons(interaction) {
         const { removeToken } = require('../Functions/tokenManager');
         const removed = removeToken(interaction.user.id);
         await interaction.reply({
-            content: removed ? 'Token removido da sua sesión.' : 'Ninguno token vinculado.',
+            content: removed ? 'Token eliminado de tu sesión.' : 'Ningún token vinculado.',
             ephemeral: true
         });
         return true;
@@ -289,7 +289,7 @@ async function handlePainelButtons(interaction) {
 
         if (isFerramentaEmManutencao('clonar_servidor') && !isOwner) {
             await interaction.reply({
-                content: 'Essa Herramienta está em manutenção!\n-# Espere Finalizar a manutenção, para utilizar.',
+                content: '¡Esta herramienta está en mantenimiento!\n-# Espere Finalizar a mantenimiento, para utilizar.',
                 ephemeral: true
             });
             return true;
@@ -369,7 +369,7 @@ async function handlePainelButtons(interaction) {
 
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuário.',
+                content: 'Tú não pode detener a ejecución de outro usuario.',
                 ephemeral: true
             });
             return true;
@@ -380,7 +380,7 @@ async function handlePainelButtons(interaction) {
 
         if (stopped) {
             await interaction.editReply({
-                content: '**Divulgação interrompida!**\n\n-# Configurações resetadas.',
+                content: '**Divulgación interrompida!**\n\n-# Configurações resetadas.',
                 components: []
             });
         } else {
@@ -395,7 +395,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_dm_cleaner_')) {
         const userId = interaction.customId.replace('stop_dm_cleaner_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -408,7 +408,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_dm_closer_')) {
         const userId = interaction.customId.replace('stop_dm_closer_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -421,7 +421,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_friend_remover_')) {
         const userId = interaction.customId.replace('stop_friend_remover_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -434,7 +434,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_group_leaver_')) {
         const userId = interaction.customId.replace('stop_group_leaver_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -447,7 +447,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_server_leaver_')) {
         const userId = interaction.customId.replace('stop_server_leaver_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -460,7 +460,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_server_cleaner_')) {
         const userId = interaction.customId.replace('stop_server_cleaner_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -473,7 +473,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_message_extractor_')) {
         const userId = interaction.customId.replace('stop_message_extractor_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();
@@ -486,7 +486,7 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId.startsWith('stop_server_cloner_')) {
         const userId = interaction.customId.replace('stop_server_cloner_', '');
         if (interaction.user.id !== userId) {
-            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuário.', ephemeral: true });
+            await interaction.reply({ content: 'Tú não pode detener a ejecución de outro usuario.', ephemeral: true });
             return true;
         }
         await interaction.deferUpdate();

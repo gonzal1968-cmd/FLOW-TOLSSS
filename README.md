@@ -12,12 +12,12 @@ Bot Discord de herramientas (panel público + sistema de keys).
    - `openaiApiKey` (opcional) — IA de criar servidor
 4. `node index.js`
 5. `/panel` no canal para publicar o hub
-6. `/admin` para keys e usuários (só dueño)
+6. `/admin` para keys e usuarios (só dueño)
 
 ## Comandos
 
 - `/panel` — publica o panel público
-- `/admin` — admin (keys, usuários, stats)
+- `/admin` — admin (keys, usuarios, stats)
 
 ## Aviso
 

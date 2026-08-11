@@ -16,7 +16,7 @@ async function handleClonarSiteModal(interaction) {
     const userToken = tokens[interaction.user.id];
     
     if (!userToken) {
-        await interaction.editReply({ content: 'Token não encontrado. Configure seu token primeiro.' });
+        await interaction.editReply({ content: 'Token não encontrado. Configure seu token primero.' });
         return true;
     }
 
@@ -123,7 +123,7 @@ async function handleClonarSiteModal(interaction) {
         const fileName = `${siteName}_clone.zip`;
 
         await interaction.editReply({
-            content: '**Site clonado com éxito!**',
+            content: '**Site clonado con éxito!**',
             files: [{ attachment: zipBuffer, name: fileName }]
         });
 
@@ -146,7 +146,7 @@ async function handleClonarSiteSelect(interaction) {
                 new TextInputBuilder()
                     .setCustomId('url_site')
                     .setLabel('URL do Site')
-                    .setPlaceholder('Digite a URL completa do site (ex: https://example.com)')
+                    .setPlaceholder('escribe la URL completa do site (ex: https://example.com)')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(true)
             )

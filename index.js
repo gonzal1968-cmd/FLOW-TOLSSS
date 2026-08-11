@@ -58,13 +58,13 @@ async function registerSlashCommands() {
     try {
         // Elimina comandos globales para evitar duplicados con los de guild
         await client.application.commands.set([]);
-        console.log('Comandos globales limpiados (evita duplicados).');
+        console.log('comandos globales limpiados (evita duplicados).');
 
         // Registra solo por servidor (aparece al instante, sin duplicar)
         const guilds = [...client.guilds.cache.values()];
         for (const guild of guilds) {
             await client.application.commands.set(commandsData, guild.id);
-            console.log(`Comandos registrados en el servidor: ${guild.name} (${guild.id})`);
+            console.log(`comandos registrados en el servidor: ${guild.name} (${guild.id})`);
         }
 
         console.log(`${commandsData.length} comando(s) registrado(s) sin duplicados.`);
@@ -120,7 +120,7 @@ client.on('guildCreate', async (guild) => {
     try {
         const commandsData = [...client.commands.values()].map(c => c.data.toJSON());
         await client.application.commands.set(commandsData, guild.id);
-        console.log(`Comandos registrados en el nuevo servidor: ${guild.name}`);
+        console.log(`comandos registrados en el nuevo servidor: ${guild.name}`);
     } catch (error) {
         console.error(`Error al registrar comandos en ${guild.name}:`, error.message);
     }

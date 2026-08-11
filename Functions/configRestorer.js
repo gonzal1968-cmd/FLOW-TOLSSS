@@ -66,7 +66,7 @@ async function restoreActiveConfigs() {
     
     try {
         await restoreRichPresences();
-        console.log('Rich Presences restaurados com éxito');
+        console.log('Rich Presences restaurados con éxito');
     } catch (error) {
         console.error('Error ao restaurar Rich Presences:', error.message);
     }

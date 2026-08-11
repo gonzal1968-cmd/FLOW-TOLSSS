@@ -72,33 +72,33 @@ function createLogsPanel(interaction) {
     const planosExpiradosStatus = config.logsPlanosExpirados ? `<#${config.logsPlanosExpirados}>` : '`Não configurado`';
 
     const container = createBaseContainer();
-    addTitle(container, `${BRAND} · Ajustes`);
+    addTitle(container, `${BRAND} · ajustes`);
     addText(
         container,
         [
-            `**Notificações** · ${notificacoesStatus}`,
-            `**Canje Key** · ${resgateKeyStatus}`,
-            `**Planos Expirados** · ${planosExpiradosStatus}`
+            `**notificaciones** · ${notificacoesStatus}`,
+            `**canje de key** · ${resgateKeyStatus}`,
+            `**planes expirados** · ${planosExpiradosStatus}`
         ].join('\n')
     );
     addDivider(container);
 
     const selectMenu = new StringSelectMenuBuilder()
         .setCustomId('select_log_config')
-        .setPlaceholder('Configurar canal de log...')
+        .setPlaceholder('configurar canal de log...')
         .addOptions(
             new StringSelectMenuOptionBuilder()
-                .setLabel('Notificações')
+                .setLabel('notificaciones')
                 .setValue('logsNotificacoes')
-                .setDescription('Canal de notificações de ejecución'),
+                .setDescription('canal de notificaciones de ejecución'),
             new StringSelectMenuOptionBuilder()
-                .setLabel('Canje Key')
+                .setLabel('canje de key')
                 .setValue('logsResgateKey')
-                .setDescription('Canal de canje de keys'),
+                .setDescription('canal de canje de keys'),
             new StringSelectMenuOptionBuilder()
-                .setLabel('Planos Expirados')
+                .setLabel('planes expirados')
                 .setValue('logsPlanosExpirados')
-                .setDescription('Canal de planos expirados')
+                .setDescription('canal de planes expirados')
         );
 
     container.addActionRowComponents(
@@ -112,19 +112,19 @@ async function handleLogsConfigSelect(interaction) {
     const logType = interaction.values[0];
     
     let logLabel = '';
-    if (logType === 'logsNotificacoes') logLabel = 'Log Notificações';
-    else if (logType === 'logsResgateKey') logLabel = 'Log Canje Key';
-    else if (logType === 'logsPlanosExpirados') logLabel = 'Log Planos Expirados';
+    if (logType === 'logsNotificacoes') logLabel = 'Log notificaciones';
+    else if (logType === 'logsResgateKey') logLabel = 'Log canje de key';
+    else if (logType === 'logsPlanosExpirados') logLabel = 'Log planes expirados';
 
     const modal = new ModalBuilder()
         .setCustomId(`modal_log_config_${logType}`)
-        .setTitle(`Configurar ${logLabel}`);
+        .setTitle(`configurar ${logLabel}`);
 
     const channelInput = new TextInputBuilder()
         .setCustomId('channel_id')
-        .setLabel('ID do Canal')
+        .setLabel('ID del canal')
         .setStyle(TextInputStyle.Short)
-        .setPlaceholder('Digite o ID do canal')
+        .setPlaceholder('escribe el ID del canal')
         .setRequired(true);
 
     modal.addComponents(
@@ -136,7 +136,7 @@ async function handleLogsConfigSelect(interaction) {
         return true;
     } catch (error) {
         await interaction.reply({
-            content: `Error ao abrir modal: ${error.message}`,
+            content: `error al abrir el modal: ${error.message}`,
             ephemeral: true
         });
         return false;
@@ -151,7 +151,7 @@ async function handleLogsConfigModal(interaction) {
         const channel = await interaction.client.channels.fetch(channelId);
         if (!channel || !channel.isTextBased()) {
             await interaction.reply({
-                content: 'Canal inválido. Verifique o ID e tente novamente.',
+                content: 'canal inválido. verifica el ID e inténtalo de nuevo.',
                 ephemeral: true
             });
             return true;
@@ -159,7 +159,7 @@ async function handleLogsConfigModal(interaction) {
 
         setLogChannel(logType, channelId);
 
-        // Atualizar a mensaje original com a nova configuración
+        // actualizar el mensaje original com a nova configuración
         const { container, voltarButton } = createLogsPanel(interaction);
         
         await interaction.update({
@@ -170,7 +170,7 @@ async function handleLogsConfigModal(interaction) {
 
     } catch (error) {
         await interaction.reply({
-            content: 'Error ao configurar canal. Verifique o ID e tente novamente.',
+            content: 'error al configurar el canal. verifica el ID e inténtalo de nuevo.',
             ephemeral: true
         });
     }

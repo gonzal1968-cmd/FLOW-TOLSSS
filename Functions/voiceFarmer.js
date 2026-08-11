@@ -82,7 +82,7 @@ async function farmCall(interaction, token, guildId, channelId) {
 
     if (activeConnections.has(userId)) {
         await interaction.editReply({
-            content: 'Tú já está conectado a um canal de voz. Desconecte primeiro antes de iniciar outra conexão.'
+            content: 'Tú já está conectado a um canal de voz. Desconecte primero antes de iniciar outra conexão.'
         });
         return;
     }
@@ -91,7 +91,7 @@ async function farmCall(interaction, token, guildId, channelId) {
         const channelResponse = await fetch(`${baseUrl}/channels/${channelId}`, { headers });
         if (!channelResponse.ok) {
             await interaction.editReply({
-                content: 'Não foi possível encontrar o canal de voz. Verifique o ID e tente novamente.'
+                content: 'Não foi possível encontrar o canal de voz. verifica el ID e inténtalo de nuevo.'
             });
             return;
         }
@@ -373,7 +373,7 @@ async function handleFarmCallModal(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status Configurações**\n-# ID do Servidor: \`${servidorId}\`\n-# ID da call: \`${canalVozId}\``
+                    content: `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status configuraciones**\n-# ID do servidor: \`${servidorId}\`\n-# ID da call: \`${canalVozId}\``
                 })
             )
             .setThumbnailAccessory(
@@ -395,7 +395,7 @@ async function handleFarmCallModal(interaction) {
             .setStyle(3),
         new ButtonBuilder()
             .setCustomId('voice_farmer_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2)
     );
@@ -426,7 +426,7 @@ async function handleFarmCallSelect(interaction) {
     const canalId = voiceConfig?.canalVozId || 'Não configurado';
     const connectionTime = isActive ? getConnectionTime(userId) : null;
 
-    let statusText = `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status Configurações**\n-# ID do Servidor: \`${servidorId}\`\n-# ID da call: \`${canalId}\``;
+    let statusText = `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status configuraciones**\n-# ID do servidor: \`${servidorId}\`\n-# ID da call: \`${canalId}\``;
     
     if (connectionTime) {
         statusText += `\n-# Conectado: ${connectionTime}`;
@@ -458,13 +458,13 @@ async function handleFarmCallSelect(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId(isActive ? 'voice_farmer_parar' : 'voice_farmer_iniciar')
-            .setLabel(isActive ? 'Detener' : 'Iniciar')
+            .setLabel(isActive ? 'detener' : 'Iniciar')
             .setEmoji(`${Emojis.get(isActive ? 'pausar' : 'play')}`)
             .setStyle(isActive ? 4 : 3)
             .setDisabled(!isConfigured),
         new ButtonBuilder()
             .setCustomId('voice_farmer_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2)
     );
@@ -490,20 +490,20 @@ async function handleVoiceFarmerConfigurar(interaction) {
     try {
         const modal = new ModalBuilder()
             .setCustomId('modal_farm_call')
-            .setTitle('Configurar Voice Farmer');
+            .setTitle('configurar Voice Farmer');
 
         const servidorIdInput = new TextInputBuilder()
             .setCustomId('servidor_id')
-            .setLabel('ID do Servidor')
+            .setLabel('ID do servidor')
             .setStyle(TextInputStyle.Short)
             .setPlaceholder('Digite o ID do servidor')
             .setRequired(true);
 
         const canalVozIdInput = new TextInputBuilder()
             .setCustomId('canal_voz_id')
-            .setLabel('ID do Canal de Voz')
+            .setLabel('ID del canal de voz')
             .setStyle(TextInputStyle.Short)
-            .setPlaceholder('Digite o ID do canal de voz')
+            .setPlaceholder('escribe el ID del canal de voz')
             .setRequired(true);
 
         const firstActionRow = new ActionRowBuilder().addComponents(servidorIdInput);
@@ -513,7 +513,7 @@ async function handleVoiceFarmerConfigurar(interaction) {
 
         await interaction.showModal(modal);
     } catch (error) {
-        console.error('Error ao abrir modal de configuración:', error);
+        console.error('error al abrir el modal de configuración:', error);
     }
     return true;
 }
@@ -535,7 +535,7 @@ async function handleVoiceFarmerIniciar(interaction) {
 
     if (!token) {
         await interaction.reply({
-            content: 'Token não encontrado. Configure seu token primeiro.',
+            content: 'Token não encontrado. Configure seu token primero.',
             ephemeral: true
         });
         return true;
@@ -551,7 +551,7 @@ async function handleVoiceFarmerIniciar(interaction) {
         const channelResponse = await fetch(`${baseUrl}/channels/${voiceConfig.canalVozId}`, { headers });
         if (!channelResponse.ok) {
             await interaction.followUp({
-                content: 'Não foi possível encontrar o canal de voz. Verifique o ID e tente novamente.',
+                content: 'Não foi possível encontrar o canal de voz. verifica el ID e inténtalo de nuevo.',
                 ephemeral: true
             });
             return true;
@@ -630,7 +630,7 @@ async function handleVoiceFarmerIniciar(interaction) {
                 setExecutionActive(userId, 'farm_call');
 
                 const connectionTime = getConnectionTime(userId);
-                const statusText = `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status Configurações**\n-# ID do Servidor: \`${voiceConfig.servidorId}\`\n-# ID da call: \`${voiceConfig.canalVozId}\`\n-# Conectado: ${connectionTime || 'agora'}`;
+                const statusText = `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status configuraciones**\n-# ID do servidor: \`${voiceConfig.servidorId}\`\n-# ID da call: \`${voiceConfig.canalVozId}\`\n-# Conectado: ${connectionTime || 'agora'}`;
 
                 const container = new ContainerBuilder();
                 container.setAccentColor(0x8a2be2);
@@ -656,12 +656,12 @@ async function handleVoiceFarmerIniciar(interaction) {
                 const actionRow = new ActionRowBuilder().addComponents(
                     new ButtonBuilder()
                         .setCustomId('voice_farmer_parar')
-                        .setLabel('Detener')
+                        .setLabel('detener')
                         .setEmoji(`${Emojis.get('pausar')}`)
                         .setStyle(4),
                     new ButtonBuilder()
                         .setCustomId('voice_farmer_configurar')
-                        .setLabel('Configurar')
+                        .setLabel('configurar')
                         .setEmoji(`${Emojis.get('configurar')}`)
                         .setStyle(2)
                 );
@@ -727,7 +727,7 @@ async function handleVoiceFarmerParar(interaction) {
             new SectionBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder({
-                        content: `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status Configurações**\n-# ID do Servidor: \`${servidorId}\`\n-# ID da call: \`${canalId}\``
+                        content: `# Voice Farmer\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do Voice Farmer\n\n**Status configuraciones**\n-# ID do servidor: \`${servidorId}\`\n-# ID da call: \`${canalId}\``
                     })
                 )
                 .setThumbnailAccessory(
@@ -752,7 +752,7 @@ async function handleVoiceFarmerParar(interaction) {
                 .setDisabled(!isConfigured),
             new ButtonBuilder()
                 .setCustomId('voice_farmer_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         );

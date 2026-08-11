@@ -19,7 +19,7 @@ async function handleLogsConfigModal(interaction) {
         const channel = await interaction.client.channels.fetch(channelId);
         if (!channel || !channel.isTextBased()) {
             await interaction.editReply({
-                content: 'Canal inválido. Verifique o ID e tente novamente.'
+                content: 'canal inválido. verifica el ID e inténtalo de nuevo.'
             });
             return true;
         }
@@ -27,11 +27,11 @@ async function handleLogsConfigModal(interaction) {
         setLogsChannel(guildId, channelId);
 
         await interaction.editReply({
-            content: `Canal de logs configurado com éxito: <#${channelId}>`
+            content: `canal de logs configurado con éxito: <#${channelId}>`
         });
     } catch (error) {
         await interaction.editReply({
-            content: 'Error ao configurar canal de logs. Verifique o ID e tente novamente.'
+            content: 'error al configurar el canal de logs. verifica el ID e inténtalo de nuevo.'
         });
     }
 
@@ -41,13 +41,13 @@ async function handleLogsConfigModal(interaction) {
 async function handleLogsConfigSelect(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_logs_config')
-        .setTitle('Configurar Canal de Logs');
+        .setTitle('configurar canal de Logs');
 
     const channelIdInput = new TextInputBuilder()
         .setCustomId('channel_id')
-        .setLabel('ID do Canal de Logs')
+        .setLabel('ID del canal de Logs')
         .setStyle(TextInputStyle.Short)
-        .setPlaceholder('Digite o ID do canal')
+        .setPlaceholder('escribe el ID del canal')
         .setRequired(true);
 
     modal.addComponents(

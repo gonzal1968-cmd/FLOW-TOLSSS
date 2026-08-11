@@ -14,7 +14,7 @@ Bot Discord de herramientas (panel público + sistema de keys).
 5. `/panel` no canal para publicar o hub
 6. `/admin` para keys e usuarios (só dueño)
 
-## Comandos
+## comandos
 
 - `/panel` — publica o panel público
 - `/admin` — admin (keys, usuarios, stats)

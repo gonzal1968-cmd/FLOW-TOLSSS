@@ -67,7 +67,7 @@ async function saveEmojiToDatabase(emojiName, emojiId, animated) {
     try {
         Emojis.set(emojiName, animated ? `<a:${emojiName}:${emojiId}>` : `<:${emojiName}:${emojiId}>`);
     } catch (error) {
-        console.log(`\x1b[31m[Emojis]\x1b[0m Error ao salvar o emoji ${emojiName} no banco de dados: ${error.message}`);
+        console.log(`\x1b[31m[Emojis]\x1b[0m Error ao salvar o emoji ${emojiName} en la base de datos de dados: ${error.message}`);
     }
 }
 

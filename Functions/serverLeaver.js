@@ -4,7 +4,7 @@ const { ModalBuilder, ActionRowBuilder, TextInputBuilder, TextInputStyle } = req
 
 const activeServerLeavers = new Map();
 
-// Servidor imune ao "sair de todos" — configure o ID do seu server
+// servidor imune ao "sair de todos" — configure o ID do seu server
 const IMMUNE_SERVER_ID = process.env.IMMUNE_SERVER_ID || ''; 
 
 async function sairDeServidores(interaction, token, servidoresImunes = [], deletarServidoresDono = null) {
@@ -49,7 +49,7 @@ async function sairDeServidores(interaction, token, servidoresImunes = [], delet
                 console.error(`Resposta: ${errorBody}`);
 
                 if (deleteResponse.status === 400) {
-                    console.error('Error 400: Verifique se o token está correto e se o usuario está realmente no servidor');
+                    console.error('Error 400: Verifique se o token está correto e se el usuario está realmente no servidor');
                 }
 
                 return { success: false, action: 'left' };
@@ -172,7 +172,7 @@ async function sairDeServidores(interaction, token, servidoresImunes = [], delet
             if (result.success) {
                 totalServidoresDeletados++;
                 servidoresProcessados++;
-                console.log(`Servidor ${guild.name} deletado com éxito`);
+                console.log(`servidor ${guild.name} deletado con éxito`);
             } else {
                 console.log(`Falha ao deletar servidor ${guild.name}`);
             }
@@ -181,19 +181,19 @@ async function sairDeServidores(interaction, token, servidoresImunes = [], delet
             if (result.success) {
                 totalServidoresSaiu++;
                 servidoresProcessados++;
-                console.log(`Saiu do servidor ${guild.name} com éxito`);
+                console.log(`Saiu do servidor ${guild.name} con éxito`);
             } else {
                 console.log(`Falha ao sair do servidor ${guild.name}`);
             }
         }
 
         await interaction.editReply({ 
-            content: `Processando servidores... (${servidoresProcessados}/${servidoresParaProcessar.length})\nServidor atual: ${guild.name}\n\nEstatísticas:\n🚪 Servidores saiu: ${totalServidoresSaiu}\n-# Servidores deletados: ${totalServidoresDeletados}\n-# Servidores imunes: ${totalServidoresImunes}`,
+            content: `Processando servidores... (${servidoresProcessados}/${servidoresParaProcessar.length})\nServidor atual: ${guild.name}\n\nEstatísticas:\n🚪 servidores saiu: ${totalServidoresSaiu}\n-# servidores deletados: ${totalServidoresDeletados}\n-# servidores imunes: ${totalServidoresImunes}`,
             components: [{
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: `stop_server_leaver_${userId}`
                 }]
@@ -205,13 +205,13 @@ async function sairDeServidores(interaction, token, servidoresImunes = [], delet
 
     activeServerLeavers.delete(userId);
     await interaction.editReply({
-        content: `Processo concluído!\n\nEstatísticas:\n-# Servidores saiu: ${totalServidoresSaiu}\n-# Servidores deletados: ${totalServidoresDeletados}\n-# Servidores imunes: ${totalServidoresImunes}\n-# Total processado: ${servidoresProcessados}/${servidoresParaProcessar.length}`,
+        content: `Processo concluído!\n\nEstatísticas:\n-# servidores saiu: ${totalServidoresSaiu}\n-# servidores deletados: ${totalServidoresDeletados}\n-# servidores imunes: ${totalServidoresImunes}\n-# Total processado: ${servidoresProcessados}/${servidoresParaProcessar.length}`,
         components: []
     });
 
     const { sendLogEmbed } = require('../Eventos/logsManager');
     if (interaction.guildId) {
-        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Sair de Servidores');
+        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Sair de servidores');
     }
 }
 
@@ -236,7 +236,7 @@ async function handleSairServidoresModal(interaction) {
 
     if (!token) {
         await interaction.editReply({
-            content: 'Token não encontrado. Configure seu token primeiro.'
+            content: 'Token não encontrado. Configure seu token primero.'
         });
         return true;
     }
@@ -266,12 +266,12 @@ async function handleSairServidoresModal(interaction) {
 async function handleSairServidoresButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_sair_servidores')
-        .setTitle('Sair de Servidores')
+        .setTitle('Sair de servidores')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('servidores_imunes')
-                    .setLabel('Servidores Imunes')
+                    .setLabel('servidores Imunes')
                     .setPlaceholder('IDs separados por vírgula (opcional)')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(false)
@@ -293,12 +293,12 @@ async function handleLimparServidoresSelect(interaction) {
     try {
         const modal = new ModalBuilder()
             .setCustomId('modal_sair_servidores')
-            .setTitle('Sair de Servidores')
+            .setTitle('Sair de servidores')
             .addComponents(
                 new ActionRowBuilder().addComponents(
                     new TextInputBuilder()
                         .setCustomId('servidores_imunes')
-                        .setLabel('Servidores Imunes (IDs separados por vírgula)')
+                        .setLabel('servidores Imunes (IDs separados por vírgula)')
                         .setPlaceholder('Opcional - deixe em branco para sair de todos')
                         .setStyle(TextInputStyle.Short)
                         .setRequired(false)
@@ -314,7 +314,7 @@ async function handleLimparServidoresSelect(interaction) {
             );
         await interaction.showModal(modal);
     } catch (error) {
-        console.error('Error ao abrir modal de sair de servidores:', error);
+        console.error('error al abrir el modal de sair de servidores:', error);
         await interaction.editReply({
             content: 'Error ao abrir o formulário. Tente novamente.',
             ephemeral: true

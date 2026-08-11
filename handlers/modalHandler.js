@@ -134,7 +134,7 @@ async function handlePainelModals(interaction) {
                 { name: `flow-keys-${result.batchId}.txt` }
             );
             await interaction.reply({
-                content: `**${result.codes.length}** keys · lote \`${result.batchId}\`\n-# Cargo: <@&${cargoId}> · **${result.keys[0].durationLabel}**`,
+                content: `**${result.codes.length}** keys · lote \`${result.batchId}\`\n-# rol: <@&${cargoId}> · **${result.keys[0].durationLabel}**`,
                 files: [attachment],
                 ephemeral: true
             });

@@ -80,7 +80,7 @@ async function limparDMs(interaction, token) {
         return;
     }
 
-    await interaction.editReply({ content: `**Encontradas ${dmChannels.length} DMs. Iniciando limpeza...**` });
+    await interaction.editReply({ content: `**Encontradas ${dmChannels.length} DMs. Iniciando limpieza...**` });
 
     let totalMensagensApagadas = 0;
 
@@ -100,7 +100,7 @@ async function limparDMs(interaction, token) {
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: `stop_dm_cleaner_${userId}`
                 }]
@@ -183,7 +183,7 @@ async function limparDMs(interaction, token) {
 
     activeDMCleaners.delete(userId);
     await interaction.editReply({
-        content: `Limpeza de DMs concluída!\n\nMensagens deletadas: ${totalMensagensApagadas}`,
+        content: `limpieza de DMs concluída!\n\nMensagens deletadas: ${totalMensagensApagadas}`,
         components: []
     });
 
@@ -312,7 +312,7 @@ async function limparDMEspecifica(interaction, token, channelId) {
 
     const recipientName = channel.recipients?.[0]?.username || 'Desconhecido';
 
-    await interaction.editReply({ content: `**Iniciando limpeza da DM com ${recipientName}...**` });
+    await interaction.editReply({ content: `**Iniciando limpieza da DM com ${recipientName}...**` });
 
     let totalMensagensApagadas = 0;
     let lastMessageId = null;
@@ -375,7 +375,7 @@ async function limparDMEspecifica(interaction, token, channelId) {
                         type: 1,
                         components: [{
                             type: 2,
-                            label: 'Detener Ejecución',
+                            label: 'detener Ejecución',
                             style: 4,
                             custom_id: `stop_dm_cleaner_${userId}`
                         }]
@@ -395,7 +395,7 @@ async function limparDMEspecifica(interaction, token, channelId) {
 
     activeDMCleaners.delete(userId);
     await interaction.editReply({
-        content: `Limpeza da DM com ${recipientName} concluída!\n\nMensagens deletadas: ${totalMensagensApagadas}`,
+        content: `limpieza da DM com ${recipientName} concluída!\n\nMensagens deletadas: ${totalMensagensApagadas}`,
         components: []
     });
 

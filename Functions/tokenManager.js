@@ -95,7 +95,7 @@ async function handlePainelTokenModal(interaction) {
     } catch {}
 
     await interaction.editReply({
-        content: 'Token vinculado com éxito.\n-# Use o botão **Tools** no panel para continuar.'
+        content: 'Token vinculado con éxito.\n-# Use o botão **Tools** no panel para continuar.'
     });
 
     return true;
@@ -104,7 +104,7 @@ async function handlePainelTokenModal(interaction) {
 async function handlePainelTokenButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_painel_token')
-        .setTitle('Flow · Vincular Token')
+        .setTitle('Flow · vincular Token')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()

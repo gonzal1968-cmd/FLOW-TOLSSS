@@ -13,10 +13,10 @@ function isOwner(userId) {
  */
 function getAccessBlock(userId) {
     if (isUserBlacklisted(userId)) {
-        return `Acesso negado no ${BRAND}.`;
+        return `Acceso denegado no ${BRAND}.`;
     }
     if (isMaintenanceActive() && !isOwner(userId)) {
-        return `${BRAND} em mantenimiento. Tente mais tarde.`;
+        return `${BRAND} em mantenimiento. Inténtalo más tarde.`;
     }
     return null;
 }

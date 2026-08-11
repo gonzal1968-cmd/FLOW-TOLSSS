@@ -25,10 +25,10 @@ const CATEGORIES = {
         emoji: 'mensaje',
         fallback: '💬',
         tools: [
-            { id: 'limpar_dms', label: 'Limpiar DMs', desc: 'Borra mensajes de las DMs', emoji: 'limpeza', fb: '🧹' },
-            { id: 'fechar_dms', label: 'Cerrar DMs', desc: 'Cierra conversaciones abiertas', emoji: 'cerrar', fb: '✖️' },
+            { id: 'limpar_dms', label: 'Limpiar DMs', desc: 'Borra mensajes de las DMs', emoji: 'limpieza', fb: '🧹' },
+            { id: 'fechar_dms', label: 'cerrar DMs', desc: 'Cierra conversaciones abiertas', emoji: 'cerrar', fb: '✖️' },
             { id: 'backup_mensagens', label: 'Backup', desc: 'Transcripción de DMs', emoji: 'backup', fb: '📦' },
-            { id: 'extrair_mensagens', label: 'Extraer', desc: 'Copia mensajes entre canales', emoji: 'extrair', fb: '📤' },
+            { id: 'extrair_mensagens', label: 'Extraer', desc: 'copia mensajes entre canales', emoji: 'extrair', fb: '📤' },
             { id: 'flodar_canais', label: 'Flood', desc: 'Mensajes en masa', emoji: 'mensaje', fb: '📨' },
             { id: 'divulgacao', label: 'Divulgación', desc: 'Envío masivo vía DM', emoji: 'dm', fb: '📢' }
         ]
@@ -40,19 +40,19 @@ const CATEGORIES = {
         fallback: '👤',
         tools: [
             { id: 'sair_de_grupos', label: 'Salir de Grupos', desc: 'Sale de grupos DM', emoji: 'grupos', fb: '👥' },
-            { id: 'remover_amizades', label: 'Eliminar Amigos', desc: 'Elimina amistades', emoji: 'user', fb: '👋' },
-            { id: 'remover_oauth2', label: 'Eliminar OAuth', desc: 'Revoca apps autorizadas', emoji: 'nuvemNegative', fb: '🔒' }
+            { id: 'remover_amizades', label: 'eliminar Amigos', desc: 'Elimina amistades', emoji: 'user', fb: '👋' },
+            { id: 'remover_oauth2', label: 'eliminar OAuth', desc: 'Revoca apps autorizadas', emoji: 'nuvemNegative', fb: '🔒' }
         ]
     },
     servidor: {
-        label: 'Servidor',
+        label: 'servidor',
         description: 'Clonar, limpiar y farm',
         emoji: 'clonar',
         fallback: '🏠',
         tools: [
             { id: 'limpar_servidores', label: 'Salir de Servers', desc: 'Sale de todos los servidores', emoji: 'lixeira', fb: '🚪' },
-            { id: 'limpar_mensagens_servidores', label: 'Limpiar Chat', desc: 'Limpia msgs en servers', emoji: 'limpeza', fb: '🧹' },
-            { id: 'farm_call', label: 'Farm Call', desc: 'Permanece en llamada automáticamente', emoji: 'conectar', fb: '🔊' },
+            { id: 'limpar_mensagens_servidores', label: 'Limpiar Chat', desc: 'limpia msgs en servers', emoji: 'limpieza', fb: '🧹' },
+            { id: 'farm_call', label: 'Farm Call', desc: 'permanece en llamada automáticamente', emoji: 'conectar', fb: '🔊' },
             { id: 'clonar_servidor', label: 'Clonar Server', desc: 'Clona la estructura de un server', emoji: 'clonar', fb: '📋', isButton: true },
             
             { id: 'auto_bump', label: 'Auto Bump', desc: 'Bump automático cada 2h', emoji: 'time', fb: '⏰' }
@@ -74,7 +74,7 @@ const CATEGORIES = {
         emoji: 'funcoes',
         fallback: '⚡',
         tools: [
-            { id: 'clonar_site', label: 'Clonar Sitio', desc: 'Clona sitio a partir de la URL', emoji: 'site', fb: '🌐' }
+            { id: 'clonar_site', label: 'Clonar sitio', desc: 'Clona sitio a partir de la URL', emoji: 'site', fb: '🌐' }
         ]
     }
 };
@@ -92,7 +92,7 @@ function createFuncoesPanel(interaction) {
             'Elige un **área** en el menú de abajo.',
             '',
             '**Cómo funciona**',
-            '1. Selecciona la categoría (Mensajes, Cuenta, Servidor…)',
+            '1. Selecciona la categoría (Mensajes, Cuenta, servidor…)',
             '2. Abre otro menú con las **funciones de esa área**',
             '3. Luego eliges la herramienta y la usas',
             '',
@@ -118,7 +118,7 @@ function createFuncoesPanel(interaction) {
 
     return privatePanelPayload(container, [
         new ActionRowBuilder().addComponents(
-            navButton('flow_session_close', 'Cerrar', { style: BTN.GRAY })
+            navButton('flow_session_close', 'cerrar', { style: BTN.GRAY })
         )
     ]);
 }
@@ -181,7 +181,7 @@ function createCategoriaPanel(interaction, categoryId) {
                 emoji: emojiOr('volver', '◀'),
                 style: BTN.GRAY
             }),
-            navButton('flow_session_close', 'Cerrar', { style: BTN.GREEN })
+            navButton('flow_session_close', 'cerrar', { style: BTN.GREEN })
         )
     ]);
 }
@@ -203,11 +203,11 @@ function createContaPanel(interaction) {
 
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
-            navButton('flow_conta_token', 'Vincular Token', {
+            navButton('flow_conta_token', 'vincular Token', {
                 emoji: emojiOr('token', '🔑'),
                 style: BTN.GREEN
             }),
-            navButton('flow_conta_remover', 'Eliminar Token', {
+            navButton('flow_conta_remover', 'eliminar Token', {
                 emoji: emojiOr('lixeira', '🗑️'),
                 style: BTN.GRAY
             })
@@ -216,7 +216,7 @@ function createContaPanel(interaction) {
 
     return privatePanelPayload(container, [
         new ActionRowBuilder().addComponents(
-            navButton('flow_session_close', 'Cerrar', { style: BTN.BLUE })
+            navButton('flow_session_close', 'cerrar', { style: BTN.BLUE })
         )
     ]);
 }
@@ -247,7 +247,7 @@ function createKeyPanel(interaction) {
 
     return privatePanelPayload(container, [
         new ActionRowBuilder().addComponents(
-            navButton('flow_session_close', 'Cerrar', { style: BTN.GRAY })
+            navButton('flow_session_close', 'cerrar', { style: BTN.GRAY })
         )
     ]);
 }

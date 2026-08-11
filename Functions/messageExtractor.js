@@ -12,7 +12,7 @@ function getStopButtonRow(userId) {
     new ActionRowBuilder().addComponents(
       new ButtonBuilder()
         .setCustomId(`stop_message_extractor_${userId}`)
-        .setLabel('Detener Ejecución')
+        .setLabel('detener Ejecución')
         .setStyle(ButtonStyle.Danger)
     )
   ];
@@ -84,7 +84,7 @@ async function extrairMensagens(interaction, token, canalAlvoId, canalDestinoId,
         
         await new Promise(r => setTimeout(r, 1500));
 
-        if (response.status === 404) throw new Error('Canal não encontrado ou sem acesso.');
+        if (response.status === 404) throw new Error('canal não encontrado ou sem acesso.');
         if (response.status === 401) throw new Error('Token inválido ou expirado.');
         if (response.status === 403) throw new Error('Sem permissão para acessar este canal.');
 
@@ -97,7 +97,7 @@ async function extrairMensagens(interaction, token, canalAlvoId, canalDestinoId,
 
         errosConsecutivos = 0;
       } catch (error) {
-        if (error.message.includes('Token inválido') || error.message.includes('Canal não encontrado') || error.message.includes('Sem permissão')) throw error;
+        if (error.message.includes('Token inválido') || error.message.includes('canal não encontrado') || error.message.includes('Sem permissão')) throw error;
         errosConsecutivos++;
         if (errosConsecutivos >= maxErrosConsecutivos) throw new Error('Falha ao conectar com a API do Discord.');
         await new Promise(r => setTimeout(r, 2000));
@@ -269,14 +269,14 @@ async function extrairMensagens(interaction, token, canalAlvoId, canalDestinoId,
     activeMessageExtractors.delete(userId);
 
     if (error.response) {
-      if (error.response.status === 404) throw new Error('Canal não encontrado ou sem acesso.');
+      if (error.response.status === 404) throw new Error('canal não encontrado ou sem acesso.');
       if (error.response.status === 401) throw new Error('Token inválido ou expirado.');
       if (error.response.status === 403) throw new Error('Sem permissão para acessar este canal.');
     }
 
     if (
       error.message.includes('Token inválido') ||
-      error.message.includes('Canal não encontrado') ||
+      error.message.includes('canal não encontrado') ||
       error.message.includes('Sem permissão') ||
       error.message.includes('Múltiplos erros')
     ) {
@@ -321,7 +321,7 @@ async function handleExtrairMensagensModal(interaction) {
   const token = tokens[userId];
 
   if (!token) {
-    await interaction.editReply({ content: 'Token não encontrado. Configure seu token primeiro.' });
+    await interaction.editReply({ content: 'Token não encontrado. Configure seu token primero.' });
     return true;
   }
 
@@ -329,7 +329,7 @@ async function handleExtrairMensagensModal(interaction) {
 
   if (!isValid) {
     await interaction.editReply({
-      content: 'Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token.'
+      content: '¡Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token.'
     });
     return true;
   }
@@ -342,11 +342,11 @@ async function handleExtrairMensagensModal(interaction) {
   } catch (error) {
     if (error.message.includes('Token inválido') || error.message.includes('expirado')) {
       await interaction.editReply({
-        content: 'Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token.',
+        content: '¡Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token.',
         components: []
       });
-    } else if (error.message.includes('Canal não encontrado')) {
-      await interaction.editReply({ content: 'Canal não encontrado. Verifique o ID do canal.', components: [] });
+    } else if (error.message.includes('canal não encontrado')) {
+      await interaction.editReply({ content: 'canal não encontrado. Verifique o ID del canal.', components: [] });
     } else if (error.message.includes('Sem permissão')) {
       await interaction.editReply({ content: 'Tú não tem permissão para acessar este canal.', components: [] });
     } else {
@@ -385,24 +385,24 @@ async function handleExtrairMensagensSelect(interaction) {
 
     modal.addLabelComponents(
       new LabelBuilder()
-        .setLabel('ID do Canal Alvo')
+        .setLabel('ID del canal Alvo')
         .setTextInputComponent(
           new TextInputBuilder()
             .setCustomId('canal_alvo_id')
             .setStyle(TextInputStyle.Short)
-            .setPlaceholder('ID do canal que irá puxar as mensajes')
+            .setPlaceholder('ID del canal que irá puxar as mensajes')
             .setRequired(true)
         )
     );
 
     modal.addLabelComponents(
       new LabelBuilder()
-        .setLabel('ID do Canal Destino')
+        .setLabel('ID del canal Destino')
         .setTextInputComponent(
           new TextInputBuilder()
             .setCustomId('canal_destino_id')
             .setStyle(TextInputStyle.Short)
-            .setPlaceholder('ID do canal que irá enviar as mensajes')
+            .setPlaceholder('ID del canal que irá enviar as mensajes')
             .setRequired(true)
         )
     );
@@ -421,7 +421,7 @@ async function handleExtrairMensagensSelect(interaction) {
 
     await interaction.showModal(modal);
   } catch (error) {
-    console.error('Error ao abrir modal de extrair mensajes:', error);
+    console.error('error al abrir el modal de extrair mensajes:', error);
     await interaction.editReply({
       content: 'Error ao abrir o formulário. Tente novamente.',
       ephemeral: true

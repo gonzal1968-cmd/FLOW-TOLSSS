@@ -30,7 +30,7 @@ function createGerenciarToolsPanel(interaction) {
         [
             `-# Olá **${interaction.user.username}**`,
             '',
-            `**Mantenimiento** · ${isActive ? '`Activa`' : '`Desligada`'}`,
+            `**mantenimiento** · ${isActive ? '`Activa`' : '`Desligada`'}`,
             `**Tools** · \`${availableTools}\``,
             `**Em mantenimiento** · \`${toolsInMaintenance}/${availableTools}\``
         ].join('\n')
@@ -41,7 +41,7 @@ function createGerenciarToolsPanel(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('toggle_manutencao')
-                .setLabel(isActive ? 'Desligar Mantenimiento' : 'Ligar Mantenimiento')
+                .setLabel(isActive ? 'Desligar mantenimiento' : 'Ligar mantenimiento')
                 .setStyle(isActive ? 2 : 3) // gray / green
         )
     );

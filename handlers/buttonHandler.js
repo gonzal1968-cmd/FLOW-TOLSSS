@@ -32,7 +32,7 @@ async function handlePainelButtons(interaction) {
 
         if (stopped) {
             await interaction.editReply({
-                content: '**Desconectado do canal de voz com éxito!**',
+                content: '**Desconectado do canal de voz con éxito!**',
                 components: []
             });
         } else {
@@ -62,7 +62,7 @@ async function handlePainelButtons(interaction) {
         if (stopped) {
             removeExecution(userId, functionName);
             await interaction.editReply({
-                content: 'Ejecución parada com éxito!',
+                content: 'Ejecución parada con éxito!',
                 components: []
             });
         } else {
@@ -93,7 +93,7 @@ async function handlePainelButtons(interaction) {
 
         if (stopped) {
             await interaction.editReply({
-                content: 'Alternância de status parada com éxito!',
+                content: 'Alternância de status parada con éxito!',
                 components: []
             });
         } else {
@@ -123,7 +123,7 @@ async function handlePainelButtons(interaction) {
 
         if (stopped) {
             await interaction.editReply({
-                content: 'Flood detenido com éxito!',
+                content: 'Flood detenido con éxito!',
                 components: []
             });
         } else {
@@ -289,7 +289,7 @@ async function handlePainelButtons(interaction) {
 
         if (isFerramentaEmManutencao('clonar_servidor') && !isOwner) {
             await interaction.reply({
-                content: '¡Esta herramienta está en mantenimiento!\n-# Espere Finalizar a mantenimiento, para utilizar.',
+                content: '¡Esta herramienta está en mantenimiento!\n-# Espere finalizar a mantenimiento, para utilizar.',
                 ephemeral: true
             });
             return true;
@@ -380,7 +380,7 @@ async function handlePainelButtons(interaction) {
 
         if (stopped) {
             await interaction.editReply({
-                content: '**Divulgación interrompida!**\n\n-# Configurações resetadas.',
+                content: '**Divulgación interrompida!**\n\n-# configuraciones resetadas.',
                 components: []
             });
         } else {
@@ -571,7 +571,7 @@ async function handlePainelButtons(interaction) {
         if (interaction.customId === 'admin_keys_purge') {
             const { purgeAvailableKeys } = require('../Functions/keysManager');
             const n = purgeAvailableKeys();
-            await interaction.reply({ content: `**${n}** keys disponíveis removidas.`, ephemeral: true });
+            await interaction.reply({ content: `**${n}** keys disponibles removidas.`, ephemeral: true });
             return true;
         }
         if (interaction.customId === 'admin_lookup_key') {
@@ -645,7 +645,7 @@ async function handlePainelButtons(interaction) {
 
         modal.addLabelComponents(
             new LabelBuilder()
-                .setLabel('Cargo que irá receber')
+                .setLabel('rol que irá receber')
                 .setRoleSelectMenuComponent(
                     new RoleSelectMenuBuilder()
                         .setCustomId('cargo_select')
@@ -667,7 +667,7 @@ async function handlePainelButtons(interaction) {
         const cantidad = purgeAvailableKeys();
         await interaction.update(admin.createAdminKeysPanel(interaction));
         await interaction.followUp({
-            content: `**${cantidad}** keys disponíveis removidas.`,
+            content: `**${cantidad}** keys disponibles removidas.`,
             ephemeral: true
         });
         return true;
@@ -706,7 +706,7 @@ async function handlePainelButtons(interaction) {
         const { MessageButton, MessageActionRow } = require('discord.js');
         const stopButton = new MessageButton()
             .setCustomId(`stop_execution_oauth_remover`)
-            .setLabel('Detener')
+            .setLabel('detener')
             .setStyle('DANGER');
 
         await interaction.editReply({
@@ -875,7 +875,7 @@ async function handlePainelButtons(interaction) {
         const { createFuncoesPanel } = require('../Functions/funcoesPanel');
         const userId = interaction.user.id;
         if (!loadTokens()[userId]) {
-            await interaction.reply({ content: 'Use **Cuenta** no panel primeiro.', ephemeral: true });
+            await interaction.reply({ content: 'Use **Cuenta** no panel primero.', ephemeral: true });
             return true;
         }
         if (!userHasActivePlan(userId) && !isOwner(userId)) {

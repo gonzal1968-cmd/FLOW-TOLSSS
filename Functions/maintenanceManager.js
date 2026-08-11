@@ -83,20 +83,20 @@ function toggleFerramentaManutencao(ferramentaId) {
 function getAllFerramentas() {
     return [
         { id: 'limpar_dms', label: 'Limpiar DMs', description: 'Limpa todas as DMs abertas' },
-        { id: 'fechar_dms', label: 'Cerrar DMs', description: 'Cierra todas suas DMs' },
+        { id: 'fechar_dms', label: 'cerrar DMs', description: 'Cierra todas suas DMs' },
         { id: 'sair_de_grupos', label: 'Salir de Grupos', description: 'Sair de todos os grupos DM' },
-        { id: 'limpar_servidores', label: 'Sair de Servidores', description: 'Sair de todos servidores' },
-        { id: 'remover_amizades', label: 'Eliminar Amizades', description: 'Eliminar todos amigos' },
+        { id: 'limpar_servidores', label: 'Sair de servidores', description: 'Sair de todos servidores' },
+        { id: 'remover_amizades', label: 'eliminar Amizades', description: 'eliminar todos amigos' },
         { id: 'clonar_site', label: 'Clonar Site', description: 'Clona um site a partir de la URL' },
-        { id: 'clonar_servidor', label: 'Clonar Servidor', description: 'Clona um servidor completo' },
-        { id: 'limpar_mensagens_servidores', label: 'Limpiar Servidores', description: 'Limpa mensajes de servidores específicos' },
+        { id: 'clonar_servidor', label: 'Clonar servidor', description: 'Clona um servidor completo' },
+        { id: 'limpar_mensagens_servidores', label: 'Limpiar servidores', description: 'Limpa mensajes de servidores específicos' },
         { id: 'farm_call', label: 'Farm Call', description: 'Entra em um canal de voz para farmar call' },
         { id: 'flodar_canais', label: 'Flood de Canales', description: 'Envia mensajes em masa nos canales' },
         { id: 'extrair_mensagens', label: 'Extrair Mensajes', description: 'Extrai mensajes de um canal para outro' },
         { id: 'alternar_status', label: 'Alternar Status', description: 'Alterna entre múltiplos status' },
         { id: 'divulgacao', label: 'Divulgación', description: 'Sistema de divulgação em masa via DM' },
         { id: 'backup_mensagens', label: 'Backup Mensajes', description: 'Gera transcript de mensajes da DM' },
-        { id: 'remover_oauth2', label: 'Eliminar OAuth2', description: 'Remove todas as verificações de Auth' },
+        { id: 'remover_oauth2', label: 'eliminar OAuth2', description: 'Remove todas as verificações de Auth' },
         { id: 'rich_presence', label: 'Rich Presence', description: 'Configure seu status personalizado com RPC' },
         { id: 'auto_bump', label: 'Auto Bump', description: 'Sistema automático de bump a cada 2 horas' }
     ];

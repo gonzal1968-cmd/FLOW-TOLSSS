@@ -162,10 +162,10 @@ function createMainPanelContainer(interaction, config) {
     if (config && config.servidorAlvoId) {
         try {
             const guild = interaction.client.guilds.cache.get(config.servidorAlvoId);
-            const serverName = guild ? guild.name : 'Servidor';
+            const serverName = guild ? guild.name : 'servidor';
             servidorStatus = `-# ${serverName} (${config.servidorAlvoId})`;
         } catch {
-            servidorStatus = `-# Servidor (${config.servidorAlvoId})`;
+            servidorStatus = `-# servidor (${config.servidorAlvoId})`;
         }
     }
 
@@ -178,7 +178,7 @@ function createMainPanelContainer(interaction, config) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Sistema de Divulgación\n\n> Configure todas as funções, antes de poder iniciar uma divulgação.\n\n**Tokens Cadastrados**\n-# Tokens: \`${tokensCount}\`\n**Cargo**\n${cargoStatus}\n**Servidor Alvo**\n${servidorStatus}\n**Mensaje**\n${mensagemStatus}`
+                    content: `# Sistema de Divulgación\n\n> Configure todas as funções, antes de poder iniciar uma divulgação.\n\n**Tokens Cadastrados**\n-# Tokens: \`${tokensCount}\`\n**rol**\n${cargoStatus}\n**servidor Alvo**\n${servidorStatus}\n**Mensaje**\n${mensagemStatus}`
                 })
             )
             .setThumbnailAccessory(
@@ -209,7 +209,7 @@ function createMainPanelContainer(interaction, config) {
                 .setDisabled(!hasTokens),
             new ButtonBuilder()
                 .setCustomId('divulgacao_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get(`configurar`)}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -220,7 +220,7 @@ function createMainPanelContainer(interaction, config) {
                 .setDisabled(!hasTokens),
             new ButtonBuilder()
                 .setCustomId('divulgacao_limpar_config')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get(`resetar`)}`)
                 .setStyle(2)
                 .setDisabled(!hasTokens),
@@ -454,7 +454,7 @@ async function iniciarDivulgacao(interaction, tokens, servidorAlvoId, cargoAlvoI
                                     components: [
                                         {
                                             type: 2,
-                                            label: 'Detener Ejecución',
+                                            label: 'detener Ejecución',
                                             style: 4,
                                             custom_id: `parar_divulgacao_${userId}_${servidorAlvoId}`
                                         }
@@ -594,7 +594,7 @@ async function handleDivulgacaoEmbedModal(interaction) {
 
     setUserDivulgacaoConfig(userId, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Embed Definido com Éxito!');
+    await updateMessageConfigPanel(interaction, config, 'Embed Definido con éxito!');
 
     return true;
 }
@@ -614,7 +614,7 @@ async function handleDivulgacaoContentModal(interaction) {
 
     setUserDivulgacaoConfig(userId, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Content Definido com Éxito!');
+    await updateMessageConfigPanel(interaction, config, 'Content Definido con éxito!');
 
     return true;
 }
@@ -622,7 +622,7 @@ async function handleDivulgacaoContentModal(interaction) {
 async function handleDivulgacaoConfigurarButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_divulgacao_configurar')
-        .setTitle('Configurar Sistema de Divulgación')
+        .setTitle('configurar Sistema de Divulgación')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
@@ -635,7 +635,7 @@ async function handleDivulgacaoConfigurarButton(interaction) {
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('servidor_alvo_id')
-                    .setLabel('ID do Servidor Alvo')
+                    .setLabel('ID do servidor Alvo')
                     .setPlaceholder('Digite o ID do servidor que será divulgado')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(true)
@@ -643,7 +643,7 @@ async function handleDivulgacaoConfigurarButton(interaction) {
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('cargo_alvo_id')
-                    .setLabel('ID do Cargo Alvo (Opcional)')
+                    .setLabel('ID do rol Alvo (Opcional)')
                     .setPlaceholder('Deixe vazio para enviar para todos')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(false)
@@ -693,7 +693,7 @@ async function handleDivulgacaoVoltarFuncoesButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Panel de Funções\n> Seja bem vindo **${interaction.user.username}** ao panel de multifunções do suf tools!\n\n-# Esse bot está em fase beta, caso encontre algum error, reporte.`
+                    content: `# Panel de Funções\n> Bienvenido **${interaction.user.username}** ao panel de multifunções do suf tools!\n\n-# Esse bot está em fase beta, caso encontre algum error, reporte.`
                 })
             )
             .setThumbnailAccessory(
@@ -717,19 +717,19 @@ async function handleDivulgacaoVoltarFuncoesButton(interaction) {
         .setPlaceholder('Selecione uma herramienta...')
         .addOptions(
             new StringSelectMenuOptionBuilder().setLabel('Limpiar DMs').setDescription('Limpa todas as DMs abertas').setValue('limpar_dms').setEmoji(`${Emojis.get(`limpiar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Salir de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Sair de Servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Eliminar Amizades').setDescription('Eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Sair de servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('eliminar Amizades').setDescription('eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Clonar Site').setDescription('Clona um site a partir de la URL').setValue('clonar_site').setEmoji(`${Emojis.get(`site`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Limpiar Servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpeza`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Limpiar servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpieza`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Farm Call').setDescription('Entra em um canal de voz para farmar call').setValue('farm_call').setEmoji(`${Emojis.get(`conectar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Flood de Canales').setDescription('Envia mensajes em masa nos canales').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Extrair Mensajes').setDescription('Extrai mensajes de um canal para outro').setValue('extrair_mensagens').setEmoji(`${Emojis.get(`extrair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Alternar Status').setDescription('Alterna entre múltiplos status').setValue('alternar_status').setEmoji(`${Emojis.get(`alternar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Divulgación').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Backup Mensajes').setDescription('Gera transcript de mensajes da DM').setValue('backup_mensagens').setEmoji(`${Emojis.get(`backup`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Rich Presence').setDescription('Configure seu status personalizado com RPC').setValue('rich_presence').setEmoji(`${Emojis.get(`rich`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Auto Bump').setDescription('Sistema automático de bump a cada 2 horas').setValue('auto_bump').setEmoji(`${Emojis.get('time')}`)
             
@@ -740,7 +740,7 @@ async function handleDivulgacaoVoltarFuncoesButton(interaction) {
     const rowButton = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId("clonar_servidor")
-            .setLabel("Clonar Servidor")
+            .setLabel("Clonar servidor")
             .setStyle(2)
             .setEmoji(`${Emojis.get(`clonar`)}`)
     );
@@ -761,7 +761,7 @@ async function handleDivulgacaoVoltarButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Panel de Funções\n> Seja bem vindo **${interaction.user.username}** ao panel de multifunções do strong tools!\n\n-# Esse bot está em fase beta, caso encontre algum error, reporte.`
+                    content: `# Panel de Funções\n> Bienvenido **${interaction.user.username}** ao panel de multifunções do strong tools!\n\n-# Esse bot está em fase beta, caso encontre algum error, reporte.`
                 })
             )
             .setThumbnailAccessory(
@@ -785,19 +785,19 @@ async function handleDivulgacaoVoltarButton(interaction) {
         .setPlaceholder('Selecione uma herramienta...')
         .addOptions(
             new StringSelectMenuOptionBuilder().setLabel('Limpiar DMs').setDescription('Limpa todas as DMs abertas').setValue('limpar_dms').setEmoji(`${Emojis.get(`limpiar`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('cerrar DMs').setDescription('Cierra todas suas DMs').setValue('fechar_dms').setEmoji(`${Emojis.get(`cerrar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Salir de Grupos').setDescription('Sair de todos os grupos DM').setValue('sair_de_grupos').setEmoji(`${Emojis.get(`grupos`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Sair de Servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Eliminar Amizades').setDescription('Eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Sair de servidores').setDescription('Sair de todos servidores').setValue('limpar_servidores').setEmoji(`${Emojis.get(`sair`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('eliminar Amizades').setDescription('eliminar todos amigos').setValue('remover_amizades').setEmoji(`${Emojis.get(`amigos`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Clonar Site').setDescription('Clona um site a partir de la URL').setValue('clonar_site').setEmoji(`${Emojis.get(`site`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Limpiar Servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpeza`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('Limpiar servidores').setDescription('Limpa mensajes de servidores específicos').setValue('limpar_mensagens_servidores').setEmoji(`${Emojis.get(`limpieza`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Farm Call').setDescription('Entra em um canal de voz para farmar call').setValue('farm_call').setEmoji(`${Emojis.get(`conectar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Flood de Canales').setDescription('Envia mensajes em masa nos canales').setValue('flodar_canais').setEmoji(`${Emojis.get(`mensaje`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Extrair Mensajes').setDescription('Extrai mensajes de um canal para outro').setValue('extrair_mensagens').setEmoji(`${Emojis.get(`extrair`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Alternar Status').setDescription('Alterna entre múltiplos status').setValue('alternar_status').setEmoji(`${Emojis.get(`alternar`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Divulgación').setDescription('Sistema de divulgação em masa via DM').setValue('divulgacao').setEmoji(`${Emojis.get(`dm`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Backup Mensajes').setDescription('Gera transcript de mensajes da DM').setValue('backup_mensagens').setEmoji(`${Emojis.get(`backup`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
+            new StringSelectMenuOptionBuilder().setLabel('eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Rich Presence').setDescription('Configure seu status personalizado com RPC').setValue('rich_presence').setEmoji(`${Emojis.get(`rich`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Auto Bump').setDescription('Sistema automático de bump a cada 2 horas').setValue('auto_bump').setEmoji(`${Emojis.get('time')}`)
                 );
@@ -810,7 +810,7 @@ async function handleDivulgacaoVoltarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId("clonar_servidor")
-                .setLabel("Clonar Servidor")
+                .setLabel("Clonar servidor")
                 .setStyle(2)
                 .setEmoji(`${Emojis.get(`clonar`)}`)
         )
@@ -854,7 +854,7 @@ async function handleDivulgacaoLimparConfigButton(interaction) {
     });
 
     await interaction.followUp({
-        content: 'Configurações resetadas com éxito!',
+        content: 'configuraciones resetadas con éxito!',
         flags: [MessageFlags.Ephemeral]
     });
 
@@ -910,7 +910,7 @@ async function handleDivulgacaoDefinirEmbedButton(interaction) {
                 new TextInputBuilder()
                     .setCustomId('embed_titulo')
                     .setLabel('Título (Opcional)')
-                    .setPlaceholder('Coloque o título da sua embed')
+                    .setPlaceholder('pon el título da sua embed')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(false)
             ),
@@ -918,7 +918,7 @@ async function handleDivulgacaoDefinirEmbedButton(interaction) {
                 new TextInputBuilder()
                     .setCustomId('embed_descricao')
                     .setLabel('Descrição')
-                    .setPlaceholder('Coloque a descrição da sua embed')
+                    .setPlaceholder('pon la descripción da sua embed')
                     .setStyle(TextInputStyle.Paragraph)
                     .setRequired(true)
             ),
@@ -955,7 +955,7 @@ async function handleDivulgacaoLimparContentButton(interaction) {
 
     setUserDivulgacaoConfig(interaction.user.id, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Content Limpo com Éxito!', true);
+    await updateMessageConfigPanel(interaction, config, 'Content Limpo con éxito!', true);
 
     return true;
 }
@@ -971,7 +971,7 @@ async function handleDivulgacaoLimparEmbedButton(interaction) {
 
     setUserDivulgacaoConfig(interaction.user.id, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Embed Limpo com Éxito!', true);
+    await updateMessageConfigPanel(interaction, config, 'Embed Limpo con éxito!', true);
 
     return true;
 }
@@ -996,16 +996,16 @@ async function handleDivulgacaoBotoesButton(interaction) {
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('botao_nome')
-                    .setLabel('Nome do botão')
-                    .setPlaceholder('Coloque aqui o nome do botão')
+                    .setLabel('nombre del botón')
+                    .setPlaceholder('Coloque aqui o nombre del botón')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(true)
             ),
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('botao_url')
-                    .setLabel('URL do botão')
-                    .setPlaceholder('Coloque aqui a url do botão')
+                    .setLabel('URL del botón')
+                    .setPlaceholder('Coloque aqui a URL del botón')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(true)
             )
@@ -1022,7 +1022,7 @@ async function handleDivulgacaoBotoesModal(interaction) {
     const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
     if (!urlRegex.test(url)) {
         await interaction.reply({
-            content: 'Ops! Parece que o botão que tú definiu não é um link válido.',
+            content: '¡Ops! Parece que o botão que tú definiu não é um link válido.',
             flags: [MessageFlags.Ephemeral]
         });
         return true;
@@ -1038,7 +1038,7 @@ async function handleDivulgacaoBotoesModal(interaction) {
 
     setUserDivulgacaoConfig(userId, config);
 
-    await updateMessageConfigPanel(interaction, config, `Botão "${nome}" adicionado com éxito!`);
+    await updateMessageConfigPanel(interaction, config, `Botão "${nome}" adicionado con éxito!`);
 
     return true;
 }
@@ -1054,7 +1054,7 @@ async function handleDivulgacaoLimparBotoesButton(interaction) {
 
     setUserDivulgacaoConfig(interaction.user.id, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Botões Limpos com Éxito!', true);
+    await updateMessageConfigPanel(interaction, config, 'Botões Limpos con éxito!', true);
 
     return true;
 }
@@ -1107,7 +1107,7 @@ async function handleDivulgacaoCorModal(interaction) {
 
     setUserDivulgacaoConfig(userId, config);
 
-    await updateMessageConfigPanel(interaction, config, 'Cor da Embed Definida com Éxito!');
+    await updateMessageConfigPanel(interaction, config, 'Cor da Embed Definida con éxito!');
 
     return true;
 }

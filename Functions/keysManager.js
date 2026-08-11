@@ -46,7 +46,11 @@ function savePlanos(data) {
 }
 
 function loadHistory() {
-    return ensureFile(historyPath, { events: [] });
+    let data = ensureFile(historyPath, { events: [] });
+    if (!data || !Array.isArray(data.events)) {
+        data = { events: [] };
+    }
+    return data;
 }
 
 function saveHistory(data) {
@@ -325,7 +329,7 @@ function revokeBatch(batchId, by = null) {
     return { success: true, count };
 }
 
-/** Remove keys ativas ainda disponíveis (não usadas) */
+/** Remove keys ativas ainda disponibles (não usadas) */
 function purgeAvailableKeys() {
     const data = loadKeys();
     const remaining = [];
@@ -488,7 +492,7 @@ async function resgatarKey(keyString, userId, client) {
     if (key.expiresAt && key.expiresAt < Date.now()) {
         key.status = 'expired';
         saveKeys(keysData);
-        return { success: false, message: 'Esta key expirou e não pode mais ser resgatada.' };
+        return { success: false, message: 'Esta key expirou e não pode mais ser canjeada.' };
     }
 
     // anti-abuse: mesmo user já usou esta key
@@ -564,7 +568,7 @@ async function resgatarKey(keyString, userId, client) {
     const remaining = formatDuracao((plan.expiresAt || plan.expiraEm) - Date.now());
     return {
         success: true,
-        message: 'Key resgatada com éxito no **Flow Tools**.',
+        message: 'Key canjeada con éxito en **Flow Tools**.',
         duracao: remaining,
         planType: key.type,
         keyCode: key.code
@@ -647,7 +651,7 @@ async function verificarPlanosExpirados(client) {
             const user = await client.users.fetch(plan.userId);
             if (user) {
                 const embed = new EmbedBuilder()
-                    .setTitle('Flow Tools · Plan expirado')
+                    .setTitle('Flow Tools · plan expirado')
                     .setDescription(`Olá <@${plan.userId}>, seu plan no **Flow Tools** expirou.\nResgate uma nova key para volver.`)
                     .setColor(0x0b0b0b)
                     .setTimestamp();

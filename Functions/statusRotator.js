@@ -149,7 +149,7 @@ async function alternarStatus(interaction, token, delay, statusList, emojisList 
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: `stop_status_rotation_${userId}`
                 }]
@@ -194,7 +194,7 @@ async function alternarStatus(interaction, token, delay, statusList, emojisList 
             await updateDiscordStatus(token, statusPayload);
 
             await interaction.editReply({
-                content: `**Status definido com éxito!**\nStatus: \`\`${statusList[0]}\`\``
+                content: `**Status definido con éxito!**\nStatus: \`\`${statusList[0]}\`\``
             });
         } catch (error) {
             console.error('Error ao definir status:', error.response?.data || error.message);
@@ -251,7 +251,7 @@ async function alternarStatus(interaction, token, delay, statusList, emojisList 
             type: 1,
             components: [{
                 type: 2,
-                label: 'Detener Ejecución',
+                label: 'detener Ejecución',
                 style: 4,
                 custom_id: `stop_status_rotation_${userId}`
             }]
@@ -375,7 +375,7 @@ async function handleAlternarStatusModal(interaction) {
 
     if (!token) {
         await interaction.reply({
-            content: 'Token não encontrado. Configure seu token primeiro.',
+            content: 'Token não encontrado. Configure seu token primero.',
             ephemeral: true
         });
         return true;
@@ -463,7 +463,7 @@ async function handleAlternarStatusModal(interaction) {
 
     const statusListDisplay = statusList.slice(0, 3).map(s => `\`${s}\``).join(', ');
     const moreStatus = statusList.length > 3 ? ` +${statusList.length - 3}` : '';
-    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status Configurações**`;
+    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status configuraciones**`;
     statusText += `\n-# Status: ${statusListDisplay}${moreStatus}`;
     statusText += `\n-# Delay: \`${actualDelay}s\``;
 
@@ -496,7 +496,7 @@ async function handleAlternarStatusModal(interaction) {
             .setStyle(3),
         new ButtonBuilder()
             .setCustomId('status_rotator_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2),
         new ButtonBuilder()
@@ -599,7 +599,7 @@ async function iniciarAlternancia(userId, token, interaction) {
     const moreStatus = statusList.length > 3 ? ` +${statusList.length - 3}` : '';
     const rotationTime = getRotationTime(userId);
     
-    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status Configurações**`;
+    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status configuraciones**`;
     statusText += `\n-# Status: ${statusListDisplay}${moreStatus}`;
     statusText += `\n-# Delay: \`${actualDelay}s\``;
     if (rotationTime) {
@@ -630,12 +630,12 @@ async function iniciarAlternancia(userId, token, interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('status_rotator_parar')
-            .setLabel('Detener')
+            .setLabel('detener')
             .setEmoji(`${Emojis.get('pausar')}`)
             .setStyle(4),
         new ButtonBuilder()
             .setCustomId('status_rotator_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2),
         new ButtonBuilder()
@@ -673,7 +673,7 @@ async function handleAlternarStatusSelect(interaction) {
     const existingConfig = getUserStatusConfig(userId);
     const isActive = isExecutionActive(userId, 'statusRotator');
 
-    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status Configurações**`;
+    let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status configuraciones**`;
 
     if (existingConfig && existingConfig.statusList) {
         const statusList = existingConfig.statusList.slice(0, 3).map(s => `\`${s}\``).join(', ');
@@ -717,13 +717,13 @@ async function handleAlternarStatusSelect(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId(isActive ? 'status_rotator_parar' : 'status_rotator_iniciar')
-            .setLabel(isActive ? 'Detener' : 'Iniciar')
+            .setLabel(isActive ? 'detener' : 'Iniciar')
             .setEmoji(`${Emojis.get(isActive ? 'pausar' : 'play')}`)
             .setStyle(isActive ? 4 : 3)
             .setDisabled(!hasConfig),
         new ButtonBuilder()
             .setCustomId('status_rotator_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2),
         new ButtonBuilder()
@@ -768,7 +768,7 @@ async function handleClearStatusConfig(interaction) {
 
     if (cleared) {
         await interaction.update({
-            content: 'Configuración de status limpa com éxito!\n-# Agora tú pode configurar um nuevo status alternativo.',
+            content: 'Configuración de status limpa con éxito!\n-# Agora tú pode configurar um nuevo status alternativo.',
             components: []
         });
     } else {
@@ -784,7 +784,7 @@ async function handleClearStatusConfig(interaction) {
 async function handleStatusRotatorConfigurar(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_alternar_status')
-        .setTitle('Configurar Status');
+        .setTitle('configurar Status');
 
     const delayInput = new TextInputBuilder()
         .setCustomId('delay_status')
@@ -834,7 +834,7 @@ async function handleStatusRotatorIniciar(interaction) {
 
     if (!token) {
         await interaction.reply({
-            content: 'Token não encontrado. Configure seu token primeiro.',
+            content: 'Token não encontrado. Configure seu token primero.',
             ephemeral: true
         });
         return true;
@@ -856,7 +856,7 @@ async function handleStatusRotatorParar(interaction) {
 
     if (stopped) {
         const config = getUserStatusConfig(userId);
-        let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status Configurações**`;
+        let statusText = `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status configuraciones**`;
 
         if (config && config.statusList) {
             const statusList = config.statusList.slice(0, 3).map(s => `\`${s}\``).join(', ');
@@ -894,7 +894,7 @@ async function handleStatusRotatorParar(interaction) {
                 .setStyle(3),
             new ButtonBuilder()
                 .setCustomId('status_rotator_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -989,7 +989,7 @@ async function handleStatusRotatorLimpar(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status Configurações**\n-# Ninguna configuración definida`
+                    content: `# Alternar Status\n\nOlá **${interaction.user.username}** ao panel de gerenciamento do **Alternar Status**\n\n**Status configuraciones**\n-# Ninguna configuración definida`
                 })
             )
             .setThumbnailAccessory(
@@ -1012,7 +1012,7 @@ async function handleStatusRotatorLimpar(interaction) {
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId('status_rotator_configurar')
-            .setLabel('Configurar')
+            .setLabel('configurar')
             .setEmoji(`${Emojis.get('configurar')}`)
             .setStyle(2),
         new ButtonBuilder()

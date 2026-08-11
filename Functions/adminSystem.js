@@ -26,11 +26,11 @@ const keys = require('./keysManager');
 function statsLines() {
     const s = keys.getStats();
     return [
-        `**Keys disponíveis** · \`${s.keysAvailable}\``,
+        `**Keys disponibles** · \`${s.keysAvailable}\``,
         `**Keys usadas** · \`${s.keysRedeemed}\``,
-        `**Keys revogadas** · \`${s.keysRevoked}\``,
-        `**Usuarios ativos** · \`${s.usersActive}\``,
-        `**Planos expirados (hist.)** · \`${s.usersExpired}\``
+        `**Keys revocadas** · \`${s.keysRevoked}\``,
+        `**Usuarios activos** · \`${s.usersActive}\``,
+        `**planes expirados (hist.)** · \`${s.usersExpired}\``
     ].join('\n');
 }
 
@@ -43,12 +43,12 @@ function createAdminHub(interaction) {
         [
             `-# ${interaction.user.username}`,
             '',
-            'Central de administração do sistema.',
+            'centro de administración do sistema.',
             '',
-            '### Visão geral',
+            '### vista general',
             statsLines(),
             '',
-            '-# Keys, usuarios e mantenimiento em um só lugar.'
+            '-# keys, usuarios y mantenimiento en un solo lugar.'
         ].join('\n')
     );
     addDivider(container);
@@ -72,16 +72,16 @@ function createAdminHub(interaction) {
 
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
-            navButton('admin_lookup_key', 'Buscar Key', {
+            navButton('admin_lookup_key', 'buscar key', {
                 emoji: emojiOr('token', '🔎'),
                 style: BTN.GRAY
             }),
-            navButton('admin_lookup_user', 'Buscar User', {
+            navButton('admin_lookup_user', 'buscar usuario', {
                 emoji: emojiOr('ID', '👤'),
                 style: BTN.GRAY
             }),
             navButton('admin_sistema', 'Sistema', {
-                emoji: emojiOr('gerenciar', '🛠️'),
+                emoji: emojiOr('gestionar', '🛠️'),
                 style: BTN.BLUE
             })
         )
@@ -89,7 +89,7 @@ function createAdminHub(interaction) {
 
     return privatePanelPayload(container, [
         new ActionRowBuilder().addComponents(
-            navButton('flow_session_close', 'Cerrar', { style: BTN.GRAY })
+            navButton('flow_session_close', 'cerrar', { style: BTN.GRAY })
         )
     ]);
 }
@@ -102,23 +102,23 @@ function createAdminKeysPanel(interaction) {
     addText(
         container,
         [
-            '### Sistema de Keys v2',
+            '### sistema de keys v2',
             '',
-            `**Disponíveis** · \`${available}\``,
-            `**No banco** · \`${total}\``,
-            `**Usuarios ativos** · \`${keys.getPlanosAtivos()}\``,
+            `**disponibles** · \`${available}\``,
+            `**en la base de datos** · \`${total}\``,
+            `**Usuarios activos** · \`${keys.getPlanosAtivos()}\``,
             '',
             '**Formato** `FLOW-XXXX-XXXX-XXXX`',
             'Cada key tem tipo, duración, rol, usos e lote.',
             '',
-            '-# Gerar em lote, revogar, exportar e limpiar.'
+            '-# generar por lotes, revocar, exportar y limpiar.'
         ].join('\n')
     );
     addDivider(container);
 
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
-            navButton('admin_keys_generate', 'Gerar', {
+            navButton('admin_keys_generate', 'generar', {
                 emoji: emojiOr('key', '✨'),
                 style: BTN.GREEN
             }),
@@ -135,11 +135,11 @@ function createAdminKeysPanel(interaction) {
 
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
-            navButton('admin_keys_revoke', 'Revogar', {
+            navButton('admin_keys_revoke', 'revocar', {
                 emoji: emojiOr('cerrar', '⛔'),
                 style: BTN.GRAY
             }),
-            navButton('admin_keys_purge', 'Limpiar disponíveis', {
+            navButton('admin_keys_purge', 'limpiar disponibles', {
                 emoji: emojiOr('lixeira', '🗑️'),
                 style: BTN.BLUE
             })
@@ -164,27 +164,27 @@ function createAdminUsersPanel(interaction) {
     addText(
         container,
         [
-            `### Planos ativos · \`${users.length}\``,
+            `### planes activos · \`${users.length}\``,
             '',
             preview,
             users.length > 8 ? `\n-# +${users.length - 8} ocultos — use Exportar ou Buscar.` : '',
             '',
-            '-# Estenda, remova ou exporte a lista completa.'
+            '-# extiende, elimina o exporta a lista completa.'
         ].join('\n')
     );
     addDivider(container);
 
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
-            navButton('admin_users_export', 'Exportar lista', {
+            navButton('admin_users_export', 'exportar lista', {
                 style: BTN.GREEN,
                 emoji: emojiOr('backup', '📤')
             }),
-            navButton('admin_users_extend', 'Estender', {
+            navButton('admin_users_extend', 'extender', {
                 style: BTN.BLUE,
                 emoji: emojiOr('time', '⏱️')
             }),
-            navButton('admin_users_remove', 'Eliminar plan', {
+            navButton('admin_users_remove', 'eliminar plan', {
                 style: BTN.GRAY,
                 emoji: emojiOr('lixeira', '🗑️')
             })
@@ -213,7 +213,7 @@ function createAdminStatsPanel(interaction) {
             '### Números',
             statsLines(),
             '',
-            '### Eventos recentes',
+            '### eventos recientes',
             events
         ].join('\n')
     );
@@ -231,7 +231,7 @@ function createAdminStatsPanel(interaction) {
 async function showGenerateKeysModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_generate_keys')
-        .setTitle('Flow · Gerar Keys');
+        .setTitle('Flow · generar Keys');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
@@ -286,13 +286,13 @@ async function showGenerateKeysModal(interaction) {
 async function showRevokeKeyModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_revoke_key')
-        .setTitle('Flow · Revogar Key');
+        .setTitle('Flow · revocar Key');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('key_code')
-                .setLabel('Código da key')
+                .setLabel('código de la key')
                 .setStyle(TextInputStyle.Short)
                 .setPlaceholder('FLOW-XXXX-XXXX-XXXX')
                 .setRequired(true)
@@ -305,13 +305,13 @@ async function showRevokeKeyModal(interaction) {
 async function showLookupKeyModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_lookup_key')
-        .setTitle('Flow · Buscar Key');
+        .setTitle('Flow · buscar key');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('key_code')
-                .setLabel('Código da key')
+                .setLabel('código de la key')
                 .setStyle(TextInputStyle.Short)
                 .setPlaceholder('FLOW-XXXX-XXXX-XXXX')
                 .setRequired(true)
@@ -330,9 +330,9 @@ async function showLookupUserModal(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuario')
+                .setLabel('ID del usuario')
                 .setStyle(TextInputStyle.Short)
-                .setPlaceholder('ID numérico do Discord')
+                .setPlaceholder('ID numérico de Discord')
                 .setRequired(true)
         )
     );
@@ -343,20 +343,20 @@ async function showLookupUserModal(interaction) {
 async function showExtendUserModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_extend_user')
-        .setTitle('Flow · Estender Plan');
+        .setTitle('Flow · extender Plan');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuario')
+                .setLabel('ID del usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         ),
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('duracao')
-                .setLabel('Tempo a adicionar')
+                .setLabel('tiempo a añadir')
                 .setStyle(TextInputStyle.Short)
                 .setPlaceholder('7d | 30d | 12h')
                 .setRequired(true)
@@ -369,13 +369,13 @@ async function showExtendUserModal(interaction) {
 async function showRemoveUserModal(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('admin_modal_remove_user')
-        .setTitle('Flow · Eliminar Plan');
+        .setTitle('Flow · eliminar plan');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do usuario')
+                .setLabel('ID del usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -417,13 +417,13 @@ async function handleGenerateKeysModal(interaction) {
         });
 
         const text = [
-            `# Flow Tools · Keys geradas`,
+            `# Flow Tools · keys generadas`,
             `Lote: ${result.batchId}`,
             `Qtd: ${result.codes.length}`,
             `Duración: ${result.keys[0].durationLabel}`,
             `Tipo: ${result.keys[0].type}`,
-            `Cargo: ${roleId}`,
-            `Usos/key: ${result.keys[0].maxUses}`,
+            `rol: ${roleId}`,
+            `usos/key: ${result.keys[0].maxUses}`,
             note ? `Nota: ${note}` : null,
             '',
             ...result.codes
@@ -434,7 +434,7 @@ async function handleGenerateKeysModal(interaction) {
         });
 
         await interaction.reply({
-            content: `**${result.codes.length}** keys geradas · lote \`${result.batchId}\`\n-# Duración **${result.keys[0].durationLabel}** · tipo \`${result.keys[0].type}\``,
+            content: `**${result.codes.length}** keys generadas · lote \`${result.batchId}\`\n-# Duración **${result.keys[0].durationLabel}** · tipo \`${result.keys[0].type}\``,
             files: [file],
             ephemeral: true
         });
@@ -469,7 +469,7 @@ async function handleLookupKeyModal(interaction) {
             `**Status** · \`${k.status}\``,
             `**Tipo** · \`${k.type}\` · **Duración** · \`${k.durationLabel}\``,
             `**Usos** · \`${k.uses}/${k.maxUses}\``,
-            `**Cargo** · <@&${k.roleId}>`,
+            `**rol** · <@&${k.roleId}>`,
             `**Lote** · \`${k.batchId || '—'}\``,
             `**Criada** · <t:${Math.floor(k.createdAt / 1000)}:f>`,
             k.note ? `**Nota** · ${k.note}` : null,
@@ -500,9 +500,9 @@ async function handleLookupUserModal(interaction) {
     await interaction.reply({
         content: [
             `**Usuario** · <@${p.userId}> (\`${p.userId}\`)`,
-            `**Status** · ${p.active ? '`Activo`' : '`Expirado`'}`,
+            `**Status** · ${p.active ? '`Activo`' : '`expirado`'}`,
             `**Tipo** · \`${p.planType}\``,
-            `**Cargo** · ${p.roleId ? `<@&${p.roleId}>` : '`—`'}`,
+            `**rol** · ${p.roleId ? `<@&${p.roleId}>` : '`—`'}`,
             `**Início** · <t:${Math.floor(p.startedAt / 1000)}:f>`,
             `**Expira** · <t:${Math.floor(p.expiresAt / 1000)}:f> (<t:${Math.floor(p.expiresAt / 1000)}:R>)`,
             `**Restante** · \`${p.remainingLabel}\``,
@@ -542,7 +542,7 @@ async function exportAvailableKeys(interaction) {
     ).join('\n');
     const file = new AttachmentBuilder(Buffer.from(text, 'utf8'), { name: 'flow-keys-disponiveis.txt' });
     await interaction.reply({
-        content: `**${list.length}** keys disponíveis exportadas.`,
+        content: `**${list.length}** keys disponibles exportadas.`,
         files: [file],
         ephemeral: true
     });
@@ -558,9 +558,9 @@ async function exportUsers(interaction) {
     const text = users.map(u =>
         `${u.userId} | expira ${new Date(u.expiresAt).toISOString()} | ${u.remainingLabel} | ${u.planType} | role ${u.roleId || '-'}`
     ).join('\n');
-    const file = new AttachmentBuilder(Buffer.from(text, 'utf8'), { name: 'flow-users-ativos.txt' });
+    const file = new AttachmentBuilder(Buffer.from(text, 'utf8'), { name: 'flow-users-activos.txt' });
     await interaction.reply({
-        content: `**${users.length}** usuarios ativos exportados.`,
+        content: `**${users.length}** usuarios activos exportados.`,
         files: [file],
         ephemeral: true
     });
@@ -577,7 +577,7 @@ async function listKeysPreview(interaction) {
         `\`${i + 1}.\` \`${k.code}\` · **${k.durationLabel}** · \`${k.uses}/${k.maxUses}\` · \`${k.type}\``
     ).join('\n');
     await interaction.reply({
-        content: `### Keys disponíveis (top ${list.length})\n${lines}\n-# Use **Exportar** para o arquivo completo.`,
+        content: `### Keys disponibles (top ${list.length})\n${lines}\n-# Use **Exportar** para o arquivo completo.`,
         ephemeral: true
     });
     return true;

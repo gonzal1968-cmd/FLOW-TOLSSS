@@ -49,8 +49,8 @@ const rest = new REST().setToken(token);
             { body: commands },
         );
 
-        console.log(`${data.length} comando(s) registrado(s) com éxito!`);
-        console.log('Comandos globais podem levar alguns minutos para aparecer no Discord.');
+        console.log(`${data.length} comando(s) registrado(s) con éxito!`);
+        console.log('comandos globais podem levar alguns minutos para aparecer no Discord.');
     } catch (error) {
         console.error('Error ao registrar comandos:', error);
     }

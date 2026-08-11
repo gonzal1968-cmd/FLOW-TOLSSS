@@ -66,7 +66,7 @@ async function fecharDMs(interaction, token) {
     if (!channelsResponse.ok) {
         if (channelsResponse.status === 401) {
             await interaction.editReply({
-                content: "Ops! Parece que seu token está inválido.\n-# Volte ao panel do Strong Tools, e coloque um nuevo token."
+                content: "¡Ops! Parece que seu token está inválido.\n-# Volte ao panel do Strong Tools, e coloque um nuevo token."
             });
             return;
         }
@@ -107,7 +107,7 @@ async function fecharDMs(interaction, token) {
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: `stop_dm_closer_${userId}`
                 }]
@@ -136,7 +136,7 @@ async function fecharDMs(interaction, token) {
 
     const { sendLogEmbed } = require('../Eventos/logsManager');
     if (interaction.guildId) {
-        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Cerrar DMs');
+        await sendLogEmbed(interaction.client, userId, interaction.guildId, 'cerrar DMs');
     }
 }
 
@@ -155,7 +155,7 @@ async function handleFecharDmsSelect(interaction, token) {
         
         if (!isValid) {
             await interaction.editReply({
-                content: "Ops! Parece que seu token está inválido.\n-# Volte ao panel do Strong Tools, e coloque um nuevo token."
+                content: "¡Ops! Parece que seu token está inválido.\n-# Volte ao panel do Strong Tools, e coloque um nuevo token."
             });
             return false;
         }

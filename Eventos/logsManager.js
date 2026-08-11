@@ -2,7 +2,7 @@ const { EmbedBuilder } = require('discord.js');
 const { getLogChannel } = require('../Functions/logsConfigManager');
 const { Emojis } = require('../DataBaseJson');
 
-async function sendLogEmbed(client, userId, guildId, functionName, status = 'Finalizado com éxito!') {
+async function sendLogEmbed(client, userId, guildId, functionName, status = 'Finalizado con éxito!') {
     const channelId = getLogChannel('logsNotificacoes');
     if (!channelId) return;
 
@@ -28,7 +28,7 @@ async function sendLogEmbed(client, userId, guildId, functionName, status = 'Fin
             .setTimestamp();
 
         await channel.send({ 
-            content: `Seu processo de **${functionName}** foi concluído com éxito: <t:${Math.floor(Date.now() / 1000)}:R>`,
+            content: `Seu processo de **${functionName}** foi concluído con éxito: <t:${Math.floor(Date.now() / 1000)}:R>`,
             embeds: [embed] 
         });
     } catch (error) {}
@@ -46,11 +46,11 @@ async function sendKeyRedemptionLog(client, userId, keyString, duracao) {
         if (!user) return;
 
         const embed = new EmbedBuilder()
-            .setTitle('Nova Key Resgatada')
+            .setTitle('Nova Key canjeada')
             .addFields(
                 { name: 'Username', value: `\`\`${user.username}\`\``, inline: false },
                 { name: 'Duración', value: `\`\`${duracao}\`\``, inline: false },
-                { name: 'Key Resgatada', value: `\`\`${keyString}\`\``, inline: false }
+                { name: 'Key canjeada', value: `\`\`${keyString}\`\``, inline: false }
             )
             .setThumbnail(user.displayAvatarURL())
             .setTimestamp();
@@ -76,7 +76,7 @@ async function sendExpiredPlanLog(client, userId, dmSent, roleRemoved) {
                 { name: 'Username', value: `\`\`${user.username}\`\``, inline: false },
                 { 
                     name: 'Status', 
-                    value: `-# Notificado na dm: \`\`${dmSent ? 'Sim' : 'Não'}\`\`\n-# Cargo removido: \`\`${roleRemoved ? 'Sim' : 'Não'}\`\``, 
+                    value: `-# Notificado na dm: \`\`${dmSent ? 'Sim' : 'Não'}\`\`\n-# rol removido: \`\`${roleRemoved ? 'Sim' : 'Não'}\`\``, 
                     inline: false 
                 }
             )

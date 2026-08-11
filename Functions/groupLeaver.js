@@ -36,7 +36,7 @@ async function sairDeGrupos(interaction, token) {
 
     if (groupChannels.length === 0) {
         await interaction.editReply({ 
-            content: 'Ops! Parece que tú não está em ninguno grupo.\n-# para que eu consiga limpiar tú precisa está em grupos bobinho!'
+            content: '¡Ops! Parece que tú não está em ninguno grupo.\n-# para que eu consiga limpiar tú necesitas estar en grupos tontito!'
         });
         return;
     }
@@ -101,7 +101,7 @@ async function sairDeGrupos(interaction, token) {
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: `stop_group_leaver_${userId}`
                 }]

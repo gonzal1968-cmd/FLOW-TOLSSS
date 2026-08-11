@@ -108,15 +108,15 @@ async function executeBump(userId, token, config) {
         const client = await getOrCreateClient(userId, token);
         
         const guild = client.guilds.cache.get(config.serverId);
-        if (!guild) throw new Error('Servidor não encontrado');
+        if (!guild) throw new Error('servidor não encontrado');
 
         const channel = guild.channels.cache.get(config.channelId);
-        if (!channel) throw new Error('Canal não encontrado');
+        if (!channel) throw new Error('canal não encontrado');
 
         await channel.sendSlash(BUMP_BOT_ID, 'bump');
         updateBumpTimestamps(userId);
         
-        console.log(`Bump executado com éxito para usuario ${userId}`);
+        console.log(`Bump executado con éxito para usuario ${userId}`);
     } catch (error) {
         const client = userClients.get(userId);
         if (client) {

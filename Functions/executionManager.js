@@ -47,7 +47,7 @@ function createStopExecutionMessage(functionName) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`stop_execution_${functionName}`)
-                .setLabel('Detener Ejecución')
+                .setLabel('detener Ejecución')
                 .setStyle(4)
         )
     );

@@ -9,7 +9,7 @@ async function removerOAuth2(interaction, token) {
 
     const tokenIsValid = await validateToken(token, true, userId);
     if (!tokenIsValid) {
-        await interaction.editReply({ content: "Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token." });
+        await interaction.editReply({ content: "¡Ops! Parece que seu token está inválido.\n-# Volte ao panel do suf Tools, e coloque um nuevo token." });
         return;
     }
 
@@ -93,7 +93,7 @@ async function removerOAuth2(interaction, token) {
                     components: [
                         {
                             type: 2,
-                            label: 'Detener ejecución',
+                            label: 'detener ejecución',
                             style: 4,
                             custom_id: `stop_execution_oauth_remover`
                         }
@@ -126,7 +126,7 @@ async function removerOAuth2(interaction, token) {
                             components: [
                                 {
                                     type: 2,
-                                    label: 'Detener Ejecución',
+                                    label: 'detener Ejecución',
                                     style: 4,
                                     custom_id: `stop_execution_oauth_remover`
                                 }
@@ -151,8 +151,8 @@ async function removerOAuth2(interaction, token) {
                 interaction.client,
                 userId,
                 interaction.guildId,
-                'Eliminar Auth',
-                `Finalizado com éxito! Total removido: ${totalRemovidos}`
+                'eliminar Auth',
+                `Finalizado con éxito! Total removido: ${totalRemovidos}`
             );
         }
 

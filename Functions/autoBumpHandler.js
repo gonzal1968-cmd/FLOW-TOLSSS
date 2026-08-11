@@ -52,7 +52,7 @@ Seja bem-vindo **${username}** ao panel de Auto Bump.
 
 **Seus servidores**
 -# ${servidorStatus}
-**Canal do bump**
+**canal do bump**
 -# ${canalStatus}
 **Status do sistema**
 -# Auto Bump: ${sistemaStatus}
@@ -89,12 +89,12 @@ function buildContainer(content, avatarUrl) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('autobump_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('autobump_resetar')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(2)
         )
@@ -143,7 +143,7 @@ async function showAutoBumpPanel(interaction) {
 async function handleAutoBumpConfigurarButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_autobump_config')
-        .setTitle('Configurar Auto Bump');
+        .setTitle('configurar Auto Bump');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
@@ -157,8 +157,8 @@ async function handleAutoBumpConfigurarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('channel_id')
-                .setLabel('ID do canal bump')
-                .setPlaceholder('Coloque o ID do canal de bump')
+                .setLabel('ID del canal bump')
+                .setPlaceholder('Coloque o ID del canal de bump')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -240,7 +240,7 @@ async function handleAutoBumpDesativarButton(interaction) {
     });
 
     await interaction.followUp({
-        content: 'Auto Bump desativado com éxito!',
+        content: 'Auto Bump desativado con éxito!',
         flags: MessageFlags.Ephemeral
     });
 
@@ -264,7 +264,7 @@ async function handleAutoBumpAtivarButton(interaction) {
 
     if (!tokens[userId]) {
         await interaction.reply({
-            content: 'Token não encontrado! Configure seu token primeiro.',
+            content: 'Token não encontrado! Configure seu token primero.',
             flags: MessageFlags.Ephemeral
         });
         return true;
@@ -288,7 +288,7 @@ async function handleAutoBumpAtivarButton(interaction) {
         });
 
         await interaction.followUp({
-            content: 'Auto Bump ativado com éxito! O primeiro bump será executado agora.',
+            content: 'Auto Bump ativado con éxito! O primero bump será executado agora.',
             flags: MessageFlags.Ephemeral
         });
     } catch (error) {

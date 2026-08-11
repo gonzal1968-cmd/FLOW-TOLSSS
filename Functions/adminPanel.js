@@ -29,7 +29,7 @@ function createConfigPanel(interaction) {
     container.addActionRowComponents(
         new ActionRowBuilder().addComponents(
             navButton('config_gerenciar_tools', 'Sistema', {
-                emoji: emojiOr('gerenciar', '🛠️'),
+                emoji: emojiOr('gestionar', '🛠️'),
                 style: BTN.GREEN
             }),
             navButton('config_definicoes', 'Logs', {
@@ -68,7 +68,7 @@ function createConfigPanel(interaction) {
 
     return privatePanelPayload(container, [
         new ActionRowBuilder().addComponents(
-            navButton('flow_session_close', 'Cerrar', { style: BTN.GRAY })
+            navButton('flow_session_close', 'cerrar', { style: BTN.GRAY })
         )
     ]);
 }

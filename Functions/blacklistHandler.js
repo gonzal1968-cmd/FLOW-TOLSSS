@@ -35,7 +35,7 @@ function createBlacklistPanel(interaction) {
                 .setStyle(3), // green
             new ButtonBuilder()
                 .setCustomId('blacklist_remover')
-                .setLabel('Eliminar')
+                .setLabel('eliminar')
                 .setStyle(1), // blue
             new ButtonBuilder()
                 .setCustomId('blacklist_ver')
@@ -56,8 +56,8 @@ async function handleBlacklistAdicionarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do Usuario')
-                .setPlaceholder('Insira o ID do usuario')
+                .setLabel('ID del usuario')
+                .setPlaceholder('Insira o ID del usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )
@@ -70,14 +70,14 @@ async function handleBlacklistAdicionarButton(interaction) {
 async function handleBlacklistRemoverButton(interaction) {
     const modal = new ModalBuilder()
         .setCustomId('modal_blacklist_remover')
-        .setTitle('Eliminar da Blacklist');
+        .setTitle('eliminar da Blacklist');
 
     modal.addComponents(
         new ActionRowBuilder().addComponents(
             new TextInputBuilder()
                 .setCustomId('user_id')
-                .setLabel('ID do Usuario')
-                .setPlaceholder('Insira o ID do usuario')
+                .setLabel('ID del usuario')
+                .setPlaceholder('Insira o ID del usuario')
                 .setStyle(TextInputStyle.Short)
                 .setRequired(true)
         )

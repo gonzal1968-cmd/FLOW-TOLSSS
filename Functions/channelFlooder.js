@@ -31,12 +31,12 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
             activeFloods.delete(floodKey);
             deleteUserData('channelFlooder', userId);
             await interaction.editReply({
-                content: 'Essa ação já está sendo executada, clique no botão abaixo para finalizar. \n\n " Detener Ejecución "',
+                content: 'Essa ação já está sendo executada, clique no botão abaixo para finalizar. \n\n " detener Ejecución "',
                 components: [{
                     type: 1,
                     components: [{
                         type: 2,
-                        label: 'Detener Ejecución',
+                        label: 'detener Ejecución',
                         style: 4,
                         custom_id: `stop_flood_${userId}_${servidorId}`
                     }]
@@ -56,7 +56,7 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
         } catch (error) {
             if (error.response && error.response.status === 404) {
                 await interaction.editReply({
-                    content: 'Ops! Parece que o servidor que tú colocou o ID não foi encontrado.\n-# Certifique-se que a cuenta está no servidor que deseja Flodar'
+                    content: '¡Ops! Parece que o servidor que tú colocou o ID não foi encontrado.\n-# Certifique-se que a cuenta está no servidor que deseja Flodar'
                 });
                 return;
             }
@@ -65,7 +65,7 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
 
         if (serverResponse.status !== 200) {
             await interaction.editReply({
-                content: 'Servidor não encontrado ou tú não tem acesso a ele.'
+                content: 'servidor não encontrado ou tú não tem acesso a ele.'
             });
             return;
         }
@@ -156,7 +156,7 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
                         continue;
                     }
                     if (error.response && error.response.status === 404) {
-                        console.error(`Canal ${canal.id} não encontrado. Pulando canal.`);
+                        console.error(`canal ${canal.id} não encontrado. Pulando canal.`);
                         continue;
                     }
                     console.error(`Error ao enviar mensaje no canal ${canal.id}:`, error.message);
@@ -188,14 +188,14 @@ async function flodarCanais(interaction, token, servidorId, canaisIds = [], mens
 
         if (error.response && error.response.status === 404) {
             await interaction.editReply({
-                content: 'Ops! Parece que o servidor que tú colocou o ID não foi encontrado.\n-# Certifique-se que a cuenta está no servidor que deseja Flodar'
+                content: '¡Ops! Parece que o servidor que tú colocou o ID não foi encontrado.\n-# Certifique-se que a cuenta está no servidor que deseja Flodar'
             });
             return;
         }
 
         console.error('Error ao flodar canales:', error.message);
         await interaction.editReply({
-            content: 'Error ao flodar canales. Verifique as configurações e tente novamente.'
+            content: 'Error ao flodar canales. Verifique as configuraciones e tente novamente.'
         });
     }
 }
@@ -279,7 +279,7 @@ async function flodarCanaisRestore(userId, token, servidorId, canaisIds, mensaje
                         continue;
                     }
                     if (error.response && error.response.status === 404) {
-                        console.error(`Canal ${canal.id} não encontrado. Pulando canal.`);
+                        console.error(`canal ${canal.id} não encontrado. Pulando canal.`);
                         continue;
                     }
                     console.error(`Error ao enviar mensaje no canal ${canal.id}:`, error.message);
@@ -336,7 +336,7 @@ async function handleFlodarCanaisModal(interaction) {
 
     if (!token) {
         await interaction.editReply({
-            content: 'Token não encontrado. Configure seu token primeiro.'
+            content: 'Token não encontrado. Configure seu token primero.'
         });
         return true;
     }
@@ -370,7 +370,7 @@ async function handleFlodarCanaisSelect(interaction) {
                 type: 1,
                 components: [{
                     type: 2,
-                    label: 'Detener Ejecución',
+                    label: 'detener Ejecución',
                     style: 4,
                     custom_id: 'stop_execution_flodar_canais'
                 }]
@@ -386,7 +386,7 @@ async function handleFlodarCanaisSelect(interaction) {
 
     const servidorIdInput = new TextInputBuilder()
         .setCustomId('servidor_id')
-        .setLabel('ID do Servidor')
+        .setLabel('ID do servidor')
         .setStyle(TextInputStyle.Short)
         .setPlaceholder('Digite o ID do servidor')
         .setRequired(true);

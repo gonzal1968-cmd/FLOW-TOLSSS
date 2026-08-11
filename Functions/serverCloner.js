@@ -39,7 +39,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
                     type: 1,
                     components: [{
                         type: 2,
-                        label: 'Detener Ejecución',
+                        label: 'detener Ejecución',
                         style: 4,
                         custom_id: `stop_server_cloner_${userId}`
                     }]
@@ -72,7 +72,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
         } else if (origemResponse.status === 403) {
             errorMessage = 'Sem permissões para acessar o servidor de origem. Verifique se sua cuenta está no servidor.';
         } else if (origemResponse.status === 404) {
-            errorMessage = 'Servidor de origem não encontrado. Verifique o ID.';
+            errorMessage = 'servidor de origem não encontrado. Verifique o ID.';
         } else {
             errorMessage += ` Status: ${origemResponse.status}`;
         }
@@ -93,7 +93,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
         } else if (destinoResponse.status === 403) {
             errorMessage = 'Sem permissões para acessar o servidor de destino. Verifique se sua cuenta está no servidor.';
         } else if (destinoResponse.status === 404) {
-            errorMessage = 'Servidor de destino não encontrado. Verifique o ID.';
+            errorMessage = 'servidor de destino não encontrado. Verifique o ID.';
         } else {
             errorMessage += ` Status: ${destinoResponse.status}`;
         }
@@ -108,7 +108,7 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
         throw new Error('Não foi possível encontrar o rol @everyone no servidor de destino.');
     }
     if (clonarCargos && excluirExistentes) {
-        await updateStatus('**Deletando cargos existentes...**');
+        await updateStatus('**Deletando roles existentes...**');
 
         const existingRolesResponse = await fetch(`${baseUrl}/guilds/${servidorDestinoId}/roles`, { headers, signal: abortController.signal });
         if (existingRolesResponse.ok) {
@@ -139,12 +139,12 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
     }
     const roleMap = {};
     if (clonarCargos) {
-        await updateStatus('**Clonando cargos...**');
+        await updateStatus('**Clonando roles...**');
 
         const rolesResponse = await fetch(`${baseUrl}/guilds/${servidorOrigemId}/roles`, { headers, signal: abortController.signal });
         
         if (!rolesResponse.ok) {
-            throw new Error(`Error ao buscar cargos do servidor de origem. Status: ${rolesResponse.status}`);
+            throw new Error(`Error ao buscar roles do servidor de origem. Status: ${rolesResponse.status}`);
         }
         
         const roles = await rolesResponse.json();
@@ -445,10 +445,10 @@ async function clonarServidor(interaction, token, servidorOrigemId, servidorDest
     }
 
     activeServerCloners.delete(userId);
-    await finalStatus(`Servidor clonado com éxito!\n\nNovo servidor: ${nomeServidorOrigem} (${servidorDestinoId})`);
+    await finalStatus(`servidor clonado con éxito!\n\nNovo servidor: ${nomeServidorOrigem} (${servidorDestinoId})`);
 
     const { sendLogEmbed } = require('../Eventos/logsManager');
-    await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Clonar Servidor');
+    await sendLogEmbed(interaction.client, userId, interaction.guildId, 'Clonar servidor');
 }
 
 async function stopServerCloner(userId) {
@@ -478,7 +478,7 @@ async function handleClonarServidorModal(interaction) {
 
     if (!token) {
         await interaction.editReply({
-            content: 'Token não encontrado. Configure seu token primeiro.'
+            content: 'Token não encontrado. Configure seu token primero.'
         });
         return true;
     }
@@ -541,7 +541,7 @@ async function handleClonarServidorModal(interaction) {
             } else if (origemResponse.status === 403) {
                 errorMessage = 'Sem permissões para acessar o servidor de origem. Verifique se sua cuenta está no servidor.';
             } else if (origemResponse.status === 404) {
-                errorMessage = 'Servidor de origem não encontrado. Verifique o ID.';
+                errorMessage = 'servidor de origem não encontrado. Verifique o ID.';
             }
             await interaction.editReply({ content: errorMessage });
             return true;
@@ -556,7 +556,7 @@ async function handleClonarServidorModal(interaction) {
             } else if (destinoResponse.status === 403) {
                 errorMessage = 'Sem permissões para acessar o servidor de destino. Verifique se sua cuenta está no servidor.';
             } else if (destinoResponse.status === 404) {
-                errorMessage = 'Servidor de destino não encontrado. Verifique o ID.';
+                errorMessage = 'servidor de destino não encontrado. Verifique o ID.';
             }
             await interaction.editReply({ content: errorMessage });
             return true;
@@ -574,7 +574,7 @@ async function handleClonarServidorModal(interaction) {
 
         const embed = new EmbedBuilder()
             .setTitle('Confirmação de Clonagem')
-            .setDescription(`-# Antes de iniciar a clonagem, confirme as informações:\n\n**Servidor Origem**\n-# \`${servidorOrigem.name}\`\n\n**Servidor Destino**\n-# \`${servidorDestino.name}\`\n\nO que será clonado:\n${clonagemInfo.join('\n')}\n\n**Excluir conteúdo existente?**\n\`${excluirInfo}\``)
+            .setDescription(`-# antes de iniciar a clonagem, confirme as informações:\n\n**servidor Origem**\n-# \`${servidorOrigem.name}\`\n\n**servidor Destino**\n-# \`${servidorDestino.name}\`\n\nO que será clonado:\n${clonagemInfo.join('\n')}\n\n**Excluir conteúdo existente?**\n\`${excluirInfo}\``)
             .setColor(0x8a2be2)
             .setThumbnail(interaction.client.user.displayAvatarURL());
 
@@ -629,7 +629,7 @@ async function handleConfirmarClonagemButton(interaction) {
 
     if (!token) {
         await interaction.update({
-            content: 'Token não encontrado. Configure seu token primeiro.',
+            content: 'Token não encontrado. Configure seu token primero.',
             components: []
         });
         return true;
@@ -702,7 +702,7 @@ async function handleClonarServidorButton(interaction) {
     
     const modal = new ModalBuilderV2()
         .setCustomId('modal_clonar_servidor')
-        .setTitle('Clonar Servidor')
+        .setTitle('Clonar servidor')
         .addLabelComponents(
             new LabelBuilder()
                 .setLabel('Original')

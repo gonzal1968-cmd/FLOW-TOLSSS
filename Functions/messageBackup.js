@@ -396,7 +396,7 @@ async function handleBackupMensagensModal(interaction) {
 
     if (!token) {
         await interaction.editReply({
-            content: 'Token não configurado. Configure seu token primeiro.'
+            content: 'Token não configurado. Configure seu token primero.'
         });
         return true;
     }
@@ -427,7 +427,7 @@ async function handleBackupMensagensModal(interaction) {
             if (canalResponse.status === 403) {
                 throw new Error('Tú não tem acesso ao canal de destino. Verifique o ID e suas permissões.');
             } else if (canalResponse.status === 404) {
-                throw new Error('Canal de destino não encontrado. Verifique se o ID está correto.');
+                throw new Error('canal de destino não encontrado. Verifique se o ID está correto.');
             } else if (canalResponse.status === 401) {
                 throw new Error('Token inválido ou expirado. Configure novamente seu token.');
             } else if (canalResponse.status !== 200) {
@@ -454,7 +454,7 @@ async function handleBackupMensagensModal(interaction) {
             } else if (dmResponse.status === 403) {
                 throw new Error('Tú não tem acesso a esse canal.\n-# Verifique se o ID está correto e se tú tem permissão para visualizar as mensajes.');
             } else if (dmResponse.status === 404) {
-                throw new Error('Canal não encontrado. Verifique se o ID está correto.');
+                throw new Error('canal não encontrado. Verifique se o ID está correto.');
             } else if (dmResponse.status === 401) {
                 throw new Error('Token inválido ou expirado. Configure novamente seu token.');
             }
@@ -487,7 +487,7 @@ async function handleBackupMensagensModal(interaction) {
                 }
 
                 if (response.status === 404) {
-                    throw new Error('Canal não encontrado. Verifique se o ID está correto.');
+                    throw new Error('canal não encontrado. Verifique se o ID está correto.');
                 }
 
                 if (response.status === 401) {
@@ -624,7 +624,7 @@ async function handleBackupMensagensSelect(interaction) {
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
                     .setCustomId('canal_destino_backup')
-                    .setLabel('ID do Canal do Servidor')
+                    .setLabel('ID del canal do servidor')
                     .setPlaceholder('Coloque o canal que irá ser enviado o backup')
                     .setStyle(TextInputStyle.Short)
                     .setRequired(true)

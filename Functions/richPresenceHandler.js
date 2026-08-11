@@ -13,7 +13,7 @@ async function handleRichPresenceSelect(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**Link da Imagem**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**enlace de la imagen**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
                 })
             )
             .setThumbnailAccessory(
@@ -34,7 +34,7 @@ async function handleRichPresenceSelect(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -44,7 +44,7 @@ async function handleRichPresenceSelect(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -53,17 +53,17 @@ async function handleRichPresenceSelect(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(!config || isActive),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(!isActive),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(!isActive),
         new ButtonBuilder()
@@ -85,26 +85,26 @@ async function handleRichPresenceConfigurarButton(interaction) {
 
     const modal = new ModalBuilder()
         .setCustomId('modal_rpc_config')
-        .setTitle('Configurar Rich Presence');
+        .setTitle('configurar Rich Presence');
 
     const imageUrlInput = new TextInputBuilder()
         .setCustomId('image_url')
-        .setLabel('Link da Imagem')
-        .setPlaceholder('Cole o link da imagem do RPC')
+        .setLabel('enlace de la imagen')
+        .setPlaceholder('Cole o enlace de la imagen do RPC')
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
     const tituloInput = new TextInputBuilder()
         .setCustomId('titulo')
         .setLabel('Título')
-        .setPlaceholder('Coloque o título do status')
+        .setPlaceholder('pon el título do status')
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
     const descricaoInput = new TextInputBuilder()
         .setCustomId('descricao')
-        .setLabel('Descrição do RPC')
-        .setPlaceholder('Coloque a descrição que irá exibir')
+        .setLabel('descripción del RPC')
+        .setPlaceholder('pon la descripción que se mostrará')
         .setStyle(TextInputStyle.Paragraph)
         .setRequired(true);
 
@@ -132,7 +132,7 @@ async function handleRichPresenceConfigModal(interaction) {
         new URL(imageUrl);
     } catch (error) {
         await interaction.reply({
-            content: '**Error:** O link da imagem fornecido não é válido. Por favor, insira uma URL válida.',
+            content: '**Error:** el enlace de la imagen no es válido. Por favor, insira uma URL válida.',
             ephemeral: true
         });
         return true;
@@ -140,7 +140,7 @@ async function handleRichPresenceConfigModal(interaction) {
 
     if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
         await interaction.reply({
-            content: '**Error:** O link da imagem deve começar com http:// ou https://',
+            content: '**Error:** el enlace debe empezar por http:// ou https://',
             ephemeral: true
         });
         return true;
@@ -165,7 +165,7 @@ async function handleRichPresenceConfigModal(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**Link da Imagem**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**enlace de la imagen**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
                 })
             )
             .setThumbnailAccessory(
@@ -186,7 +186,7 @@ async function handleRichPresenceConfigModal(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -196,7 +196,7 @@ async function handleRichPresenceConfigModal(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -205,17 +205,17 @@ async function handleRichPresenceConfigModal(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(isActive),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(!isActive),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(!isActive),
         new ButtonBuilder()
@@ -248,7 +248,7 @@ async function handleRichPresenceLimparButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# Não Configurado\n**Descrição**\n-# Não Configurado\n**Link da Imagem**\n-# Não configurado`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# Não Configurado\n**Descrição**\n-# Não Configurado\n**enlace de la imagen**\n-# Não configurado`
                 })
             )
             .setThumbnailAccessory(
@@ -269,7 +269,7 @@ async function handleRichPresenceLimparButton(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -279,7 +279,7 @@ async function handleRichPresenceLimparButton(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -288,17 +288,17 @@ async function handleRichPresenceLimparButton(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(true),
         new ButtonBuilder()
@@ -331,7 +331,7 @@ async function handleRichPresencePararButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**Link da Imagem**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**enlace de la imagen**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
                 })
             )
             .setThumbnailAccessory(
@@ -352,7 +352,7 @@ async function handleRichPresencePararButton(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -362,7 +362,7 @@ async function handleRichPresencePararButton(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -371,17 +371,17 @@ async function handleRichPresencePararButton(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(!config || isActive),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(!isActive),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(!isActive),
         new ButtonBuilder()
@@ -396,7 +396,7 @@ async function handleRichPresencePararButton(interaction) {
     });
 
     await interaction.followUp({
-        content: '**RPC detenido com éxito!**',
+        content: '**RPC detenido con éxito!**',
         ephemeral: true
     });
 
@@ -447,7 +447,7 @@ async function handleRichPresenceLigarButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**Link da Imagem**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**enlace de la imagen**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
                 })
             )
             .setThumbnailAccessory(
@@ -468,7 +468,7 @@ async function handleRichPresenceLigarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -478,7 +478,7 @@ async function handleRichPresenceLigarButton(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -487,17 +487,17 @@ async function handleRichPresenceLigarButton(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(isActive),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(!isActive),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(!isActive),
         new ButtonBuilder()
@@ -512,7 +512,7 @@ async function handleRichPresenceLigarButton(interaction) {
     });
 
     await interaction.followUp({
-        content: '**RPC ligado com éxito!**',
+        content: '**RPC activado con éxito!**',
         ephemeral: true
     });
 
@@ -564,7 +564,7 @@ async function handleRichPresenceReiniciarButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**Link da Imagem**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
+                    content: `# Rich Presence\nSeja bem vindo **${interaction.user.username}** ao panel de gerenciamento do rich presence ( RPC ).\n\n**Título**\n-# ${config?.titulo || 'Não Configurado'}\n**Descrição**\n-# ${config?.descricao || 'Não Configurado'}\n**enlace de la imagen**\n-# ${config?.imageUrl ? 'Configurado' : 'Não configurado'}`
                 })
             )
             .setThumbnailAccessory(
@@ -585,7 +585,7 @@ async function handleRichPresenceReiniciarButton(interaction) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId('rpc_configurar')
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
@@ -595,7 +595,7 @@ async function handleRichPresenceReiniciarButton(interaction) {
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId('rpc_config_botoes')
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2)
         )
@@ -604,17 +604,17 @@ async function handleRichPresenceReiniciarButton(interaction) {
     const actionRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rpc_ligar')
-            .setLabel('Ligar RPC')
+            .setLabel('activar RPC')
             .setStyle(3)
             .setDisabled(isActive),
         new ButtonBuilder()
             .setCustomId('rpc_reiniciar')
-            .setLabel('Reiniciar RPC')
+            .setLabel('reiniciar RPC')
             .setStyle(1)
             .setDisabled(!isActive),
         new ButtonBuilder()
             .setCustomId('rpc_parar')
-            .setLabel('Detener RPC')
+            .setLabel('detener RPC')
             .setStyle(2)
             .setDisabled(!isActive),
         new ButtonBuilder()
@@ -629,7 +629,7 @@ async function handleRichPresenceReiniciarButton(interaction) {
     });
 
     await interaction.followUp({
-        content: '**RPC reiniciado com éxito! O tempo de início foi mantido.**',
+        content: '**RPC reinventado con éxito! O tempo de início foi mantido.**',
         ephemeral: true
     });
 
@@ -649,7 +649,7 @@ async function handleRpcConfigBotoesButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status Configurações**\n-# Botões criados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
+                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status configuraciones**\n-# botones creados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -669,7 +669,7 @@ async function handleRpcConfigBotoesButton(interaction) {
     if (buttonCount > 0) {
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('rpc_editar_botao_select')
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         buttons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -695,13 +695,13 @@ async function handleRpcConfigBotoesButton(interaction) {
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId('rpc_remover_botao')
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId('rpc_resetar_botoes')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)
@@ -729,7 +729,7 @@ async function handleRpcCriarBotaoButton(interaction) {
 
     if (buttons.length >= 2) {
         await interaction.reply({
-            content: 'Ops! Parece que tú atingiu o limite de botões criados.\n-# Apague um para poder criar outro',
+            content: '¡Ops! Parece que tú atingiu o limite de botones creados.\n-# Apague um para poder criar outro',
             ephemeral: true
         });
         return true;
@@ -737,19 +737,19 @@ async function handleRpcCriarBotaoButton(interaction) {
 
     const modal = new ModalBuilder()
         .setCustomId('modal_rpc_criar_botao')
-        .setTitle('Criar Botão RPC');
+        .setTitle('crear botón RPC');
 
     const nomeInput = new TextInputBuilder()
         .setCustomId('nome_botao')
-        .setLabel('Nome do Botão')
-        .setPlaceholder('Digite o nome do botão')
+        .setLabel('nombre del botón')
+        .setPlaceholder('Digite o nombre del botón')
         .setStyle(TextInputStyle.Short)
         .setMaxLength(32)
         .setRequired(true);
 
     const urlInput = new TextInputBuilder()
         .setCustomId('url_botao')
-        .setLabel('Link da URL do Botão')
+        .setLabel('Link da URL del botón')
         .setPlaceholder('https://exemplo.com')
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
@@ -769,7 +769,7 @@ async function handleRpcCriarBotaoModal(interaction) {
 
     if (buttons.length >= 2) {
         await interaction.reply({
-            content: 'Ops! Parece que tú atingiu o limite de botões criados.\n-# Apague um para poder criar outro',
+            content: '¡Ops! Parece que tú atingiu o limite de botones creados.\n-# Apague um para poder criar outro',
             ephemeral: true
         });
         return true;
@@ -810,7 +810,7 @@ async function handleRpcCriarBotaoModal(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status Configurações**\n-# Botões criados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
+                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status configuraciones**\n-# botones creados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -831,7 +831,7 @@ async function handleRpcCriarBotaoModal(interaction) {
         const { StringSelectMenuBuilder, StringSelectMenuOptionBuilder } = require('discord.js');
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('rpc_editar_botao_select')
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         updatedButtons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -857,13 +857,13 @@ async function handleRpcCriarBotaoModal(interaction) {
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId('rpc_remover_botao')
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId('rpc_resetar_botoes')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)
@@ -901,7 +901,7 @@ async function handleRpcResetarBotoesButton(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status Configurações**\n-# Botões criados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
+                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status configuraciones**\n-# botones creados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -922,7 +922,7 @@ async function handleRpcResetarBotoesButton(interaction) {
         const { StringSelectMenuBuilder, StringSelectMenuOptionBuilder } = require('discord.js');
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('rpc_editar_botao_select')
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         buttons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -948,13 +948,13 @@ async function handleRpcResetarBotoesButton(interaction) {
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId('rpc_remover_botao')
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId('rpc_resetar_botoes')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)
@@ -992,12 +992,12 @@ async function handleRpcEditarBotaoSelect(interaction) {
 
     const modal = new ModalBuilder()
         .setCustomId(`modal_rpc_editar_botao_${buttonIndex}`)
-        .setTitle('Editar Botão RPC');
+        .setTitle('editar botón RPC');
 
     const nomeInput = new TextInputBuilder()
         .setCustomId('nome_botao')
-        .setLabel('Nome do Botão')
-        .setPlaceholder('Digite o nome do botão')
+        .setLabel('nombre del botón')
+        .setPlaceholder('Digite o nombre del botón')
         .setStyle(TextInputStyle.Short)
         .setMaxLength(32)
         .setValue(button.nome)
@@ -1005,7 +1005,7 @@ async function handleRpcEditarBotaoSelect(interaction) {
 
     const urlInput = new TextInputBuilder()
         .setCustomId('url_botao')
-        .setLabel('Link da URL do Botão')
+        .setLabel('Link da URL del botón')
         .setPlaceholder('https://exemplo.com')
         .setStyle(TextInputStyle.Short)
         .setValue(button.url)
@@ -1059,7 +1059,7 @@ async function handleRpcEditarBotaoModal(interaction, buttonIndex) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status Configurações**\n-# Botões criados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
+                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status configuraciones**\n-# botones creados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -1079,7 +1079,7 @@ async function handleRpcEditarBotaoModal(interaction, buttonIndex) {
     if (buttonCount > 0) {
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('rpc_editar_botao_select')
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         buttons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -1104,13 +1104,13 @@ async function handleRpcEditarBotaoModal(interaction, buttonIndex) {
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId('rpc_remover_botao')
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId('rpc_resetar_botoes')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)
@@ -1139,7 +1139,7 @@ async function handleRpcRemoverBotaoButton(interaction) {
 
     if (buttons.length === 0) {
         await interaction.reply({
-            content: 'Tú não tem botões criados para eliminar!',
+            content: 'Tú não tem botones creados para eliminar!',
             ephemeral: true
         });
         return true;
@@ -1147,7 +1147,7 @@ async function handleRpcRemoverBotaoButton(interaction) {
 
     const modal = new ModalBuilder()
         .setCustomId('modal_rpc_remover_botao')
-        .setTitle('Eliminar Botão RPC');
+        .setTitle('eliminar botón RPC');
 
     const selectMenu = new StringSelectMenuBuilder()
         .setCustomId('botao_remover_select');
@@ -1205,7 +1205,7 @@ async function handleRpcRemoverBotaoModal(interaction) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status Configurações**\n-# Botões criados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
+                    content: `# Criar botões RPC\n\nOlá **${interaction.user.username}** ao panel de gerenciamento de botões customizável.\n\n**Status configuraciones**\n-# botones creados: \`${buttonCount}\`\n-# Cantidad máxima: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -1225,7 +1225,7 @@ async function handleRpcRemoverBotaoModal(interaction) {
     if (buttonCount > 0) {
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId('rpc_editar_botao_select')
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         buttons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -1251,13 +1251,13 @@ async function handleRpcRemoverBotaoModal(interaction) {
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId('rpc_remover_botao')
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId('rpc_resetar_botoes')
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)

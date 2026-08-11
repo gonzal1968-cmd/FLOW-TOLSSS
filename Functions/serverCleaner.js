@@ -85,7 +85,7 @@ async function limparServidores(interaction, token, servidoresParaLimpar = []) {
     }
 
     await interaction.editReply({
-        content: `Limpeza iniciada\n\nTotal de servidores para limpiar: ${guildsToProccess.length}\nPreparando...`
+        content: `limpieza iniciada\n\nTotal de servidores para limpiar: ${guildsToProccess.length}\nPreparando...`
     });
 
     let totalMensagensApagadas = 0;
@@ -100,12 +100,12 @@ async function limparServidores(interaction, token, servidoresParaLimpar = []) {
 
         try {
             await interaction.editReply({
-                content: `Servidor: ${guild.name}\n\nServidor ${servidoresProcessados + 1}/${guildsToProccess.length}\nMensagens apagadas: ${totalMensagensApagadas}\nBuscando mensajes...`,
+                content: `servidor: ${guild.name}\n\nServidor ${servidoresProcessados + 1}/${guildsToProccess.length}\nMensagens apagadas: ${totalMensagensApagadas}\nBuscando mensajes...`,
                 components: [{
                     type: 1,
                     components: [{
                         type: 2,
-                        label: 'Detener Ejecución',
+                        label: 'detener Ejecución',
                         style: 4,
                         custom_id: `stop_server_cleaner_${userId}`
                     }]
@@ -158,12 +158,12 @@ async function limparServidores(interaction, token, servidoresParaLimpar = []) {
 
                                 if (totalMensagensApagadas % 5 === 0) {
                                     await interaction.editReply({
-                                        content: `Servidor: ${guild.name}\n\nServidor ${servidoresProcessados + 1}/${guildsToProccess.length}\nMensagens apagadas: ${totalMensagensApagadas}\nLimpando...`,
+                                        content: `servidor: ${guild.name}\n\nServidor ${servidoresProcessados + 1}/${guildsToProccess.length}\nMensagens apagadas: ${totalMensagensApagadas}\nLimpando...`,
                                         components: [{
                                             type: 1,
                                             components: [{
                                                 type: 2,
-                                                label: 'Detener Ejecución',
+                                                label: 'detener Ejecución',
                                                 style: 4,
                                                 custom_id: `stop_server_cleaner_${userId}`
                                             }]
@@ -188,12 +188,12 @@ async function limparServidores(interaction, token, servidoresParaLimpar = []) {
             servidoresProcessados++;
 
             await interaction.editReply({
-                content: `Servidor limpo: ${guild.name}\n\nProgresso: ${servidoresProcessados}/${guildsToProccess.length}\nTotal de mensajes apagadas: ${totalMensagensApagadas}\nMensagens neste servidor: ${mensagensDoServidor}`,
+                content: `servidor limpo: ${guild.name}\n\nProgresso: ${servidoresProcessados}/${guildsToProccess.length}\nTotal de mensajes apagadas: ${totalMensagensApagadas}\nMensagens neste servidor: ${mensagensDoServidor}`,
                 components: [{
                     type: 1,
                     components: [{
                         type: 2,
-                        label: 'Detener Ejecución',
+                        label: 'detener Ejecución',
                         style: 4,
                         custom_id: `stop_server_cleaner_${userId}`
                     }]
@@ -215,7 +215,7 @@ async function limparServidores(interaction, token, servidoresParaLimpar = []) {
 
     activeServerCleaners.delete(userId);
     await interaction.editReply({
-        content: `Limpeza concluída!\n\nMensagens apagadas: ${totalMensagensApagadas}\nServidores processados: ${servidoresProcessados}/${guildsToProccess.length}`,
+        content: `limpieza concluída!\n\nMensagens apagadas: ${totalMensagensApagadas}\nServidores processados: ${servidoresProcessados}/${guildsToProccess.length}`,
         components: []
     });
 }
@@ -240,7 +240,7 @@ async function handleLimparMensagensServidoresModal(interaction) {
 
     if (!token) {
         await interaction.editReply({
-            content: 'Token não encontrado. Configure seu token primeiro.'
+            content: 'Token não encontrado. Configure seu token primero.'
         });
         return true;
     }
@@ -261,7 +261,7 @@ async function handleLimparMensagensServidoresModal(interaction) {
 
     try {
         await interaction.editReply({
-            content: '**Iniciando limpeza de mensajes...**'
+            content: '**Iniciando limpieza de mensajes...**'
         });
 
         await limparServidores(interaction, token, servidoresParaLimpar);
@@ -277,7 +277,7 @@ async function handleLimparMensagensServidoresSelect(interaction) {
     try {
         const modal = new ModalBuilder()
             .setCustomId('modal_limpar_mensagens_servidores')
-            .setTitle('Limpiar Mensajes de Servidores')
+            .setTitle('Limpiar Mensajes de servidores')
             .addComponents(
                 new ActionRowBuilder().addComponents(
                     new TextInputBuilder()

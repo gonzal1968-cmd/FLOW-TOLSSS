@@ -26,7 +26,7 @@ async function handlePainelSelect(interaction) {
     
     if (isUserBlacklisted(interaction.user.id)) {
         await interaction.reply({
-            content: 'Acesso negado no Flow Tools.',
+            content: 'Acceso denegado no Flow Tools.',
             ephemeral: true
         });
         return true;
@@ -44,7 +44,7 @@ async function handlePainelSelect(interaction) {
 
     if (!token) {
         const replyMethod = interaction.deferred ? 'editReply' : 'reply';
-        await interaction[replyMethod]({ content: 'Vincula seu token em **Cuenta** no panel primeiro.', ephemeral: true });
+        await interaction[replyMethod]({ content: 'vincula tu token em **Cuenta** no panel primero.', ephemeral: true });
         return true;
     }
 
@@ -54,7 +54,7 @@ async function handlePainelSelect(interaction) {
     if (isFerramentaEmManutencao(value) && !isOwner) {
         const replyMethod = interaction.deferred ? 'editReply' : 'reply';
         await interaction[replyMethod]({
-            content: '¡Esta herramienta está en mantenimiento!\n-# Espere Finalizar a mantenimiento, para utilizar.',
+            content: '¡Esta herramienta está en mantenimiento!\n-# Espere finalizar a mantenimiento, para utilizar.',
             ephemeral: true
         });
         return true;
@@ -72,7 +72,7 @@ async function handlePainelSelect(interaction) {
             }
             const replyMethod = interaction.deferred ? 'editReply' : 'followUp';
             await interaction[replyMethod]({
-                content: 'Calma, tú já está executando uma função!\n-# Espere a ejecución detener, para usar outra herramienta.',
+                content: 'Tranquilo, ya estás ejecutando una función!\n-# espera a que la ejecución se detenga, para usar otra herramienta.',
                 ephemeral: true
             });
             return true;

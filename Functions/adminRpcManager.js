@@ -6,14 +6,14 @@ const config = require('./configLoader');
 async function handleAdminRpcButton(interaction) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
     }
 
     const modal = new ModalBuilder()
-        .setTitle('Gerenciar RPC')
+        .setTitle('gestionar RPC')
         .setCustomId('modal_admin_rpc_select');
 
     modal.addLabelComponents(
@@ -33,7 +33,7 @@ async function handleAdminRpcButton(interaction) {
 async function handleAdminRpcSelectModal(interaction) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
@@ -44,7 +44,7 @@ async function handleAdminRpcSelectModal(interaction) {
     
     if (!selectedUserId) {
         await interaction.reply({
-            content: 'Ninguno usuario foi selecionado!',
+            content: 'ningún usuario seleccionado!',
             ephemeral: true
         });
         return true;
@@ -54,7 +54,7 @@ async function handleAdminRpcSelectModal(interaction) {
     
     if (!userConfig) {
         await interaction.reply({
-            content: `O usuario <@${selectedUserId}> não possui ninguno RPC registrado!`,
+            content: `el usuario <@${selectedUserId}> no tiene ningún RPC registrado!`,
             ephemeral: true
         });
         return true;
@@ -81,7 +81,7 @@ async function showAdminRpcPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar RPC - ${targetUser?.username || 'Usuario'}\n\n**Status**: ${isActive ? '🟢 Activo' : '🔴 Inactivo'}\n**Título**: ${userConfig?.titulo || 'Não configurado'}\n**Descrição**: ${userConfig?.descricao || 'Não configurado'}\n**Imagem**: ${userConfig?.imageUrl ? 'Configurado' : 'Não configurado'}\n**Tempo iniciado**: ${timeDisplay}\n**Botões**: ${userConfig?.buttons?.length || 0}/2`
+                    content: `# gestionar RPC - ${targetUser?.username || 'Usuario'}\n\n**Status**: ${isActive ? '🟢 Activo' : '🔴 Inactivo'}\n**Título**: ${userConfig?.titulo || 'Não configurado'}\n**Descrição**: ${userConfig?.descricao || 'Não configurado'}\n**Imagem**: ${userConfig?.imageUrl ? 'Configurado' : 'Não configurado'}\n**Tempo iniciado**: ${timeDisplay}\n**Botões**: ${userConfig?.buttons?.length || 0}/2`
                 })
             )
             .setThumbnailAccessory(
@@ -102,17 +102,17 @@ async function showAdminRpcPanel(interaction, targetUserId) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_ligar_${targetUserId}`)
-                .setLabel('Ligar RPC')
+                .setLabel('activar RPC')
                 .setStyle(3)
                 .setDisabled(isActive),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_reiniciar_${targetUserId}`)
-                .setLabel('Reiniciar RPC')
+                .setLabel('reiniciar RPC')
                 .setStyle(1)
                 .setDisabled(!isActive),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_parar_${targetUserId}`)
-                .setLabel('Detener RPC')
+                .setLabel('detener RPC')
                 .setStyle(4)
                 .setDisabled(!isActive)
         )
@@ -122,17 +122,17 @@ async function showAdminRpcPanel(interaction, targetUserId) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_config_${targetUserId}`)
-                .setLabel('Configurar')
+                .setLabel('configurar')
                 .setEmoji(`${Emojis.get('configurar')}`)
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_botoes_${targetUserId}`)
-                .setLabel('Config Botões')
+                .setLabel('configurar botones')
                 .setEmoji(`${Emojis.get('button')}`)
                 .setStyle(2),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_tempo_${targetUserId}`)
-                .setLabel('Gerenciar Tempo')
+                .setLabel('gestionar tiempo')
                 .setEmoji(`${Emojis.get('time')}`)
                 .setStyle(2)
         )
@@ -154,7 +154,7 @@ async function showAdminRpcPanel(interaction, targetUserId) {
 async function handleAdminRpcAction(interaction, action, targetUserId) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
@@ -176,7 +176,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
 
         if (!tokens[targetUserId]) {
             await interaction.reply({
-                content: 'Token do usuario não encontrado!',
+                content: 'token del usuario no encontrado!',
                 ephemeral: true
             });
             return true;
@@ -188,12 +188,12 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
             await startRichPresence(targetUserId, tokens[targetUserId], userConfig);
             await showAdminRpcPanel(interaction, targetUserId);
             await interaction.followUp({
-                content: '**RPC ligado com éxito!**',
+                content: '**RPC activado con éxito!**',
                 ephemeral: true
             });
         } catch (error) {
             await interaction.followUp({
-                content: `**Error ao ligar RPC:** ${error.message}`,
+                content: `**Error ao activar RPC:** ${error.message}`,
                 ephemeral: true
             });
         }
@@ -202,7 +202,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
         await stopRichPresence(targetUserId);
         await showAdminRpcPanel(interaction, targetUserId);
         await interaction.followUp({
-            content: '**RPC detenido com éxito!**',
+            content: '**RPC detenido con éxito!**',
             ephemeral: true
         });
     } else if (action === 'reiniciar') {
@@ -212,7 +212,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
 
         if (!tokens[targetUserId]) {
             await interaction.reply({
-                content: 'Token do usuario não encontrado!',
+                content: 'token del usuario no encontrado!',
                 ephemeral: true
             });
             return true;
@@ -224,7 +224,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
             await restartRichPresence(targetUserId, tokens[targetUserId]);
             await showAdminRpcPanel(interaction, targetUserId);
             await interaction.followUp({
-                content: '**RPC reiniciado com éxito!**',
+                content: '**RPC reinventado con éxito!**',
                 ephemeral: true
             });
         } catch (error) {
@@ -236,26 +236,26 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
     } else if (action === 'config') {
         const modal = new ModalBuilder()
             .setCustomId(`modal_admin_rpc_config_${targetUserId}`)
-            .setTitle('Configurar RPC do Usuario');
+            .setTitle('configurar RPC del usuario');
 
         const imageUrlInput = new TextInputBuilder()
             .setCustomId('image_url')
-            .setLabel('Link da Imagem')
-            .setPlaceholder('Cole o link da imagem do RPC')
+            .setLabel('enlace de la imagen')
+            .setPlaceholder('Cole o enlace de la imagen do RPC')
             .setStyle(TextInputStyle.Short)
             .setRequired(true);
 
         const tituloInput = new TextInputBuilder()
             .setCustomId('titulo')
             .setLabel('Título')
-            .setPlaceholder('Coloque o título do status')
+            .setPlaceholder('pon el título do status')
             .setStyle(TextInputStyle.Short)
             .setRequired(true);
 
         const descricaoInput = new TextInputBuilder()
             .setCustomId('descricao')
-            .setLabel('Descrição do RPC')
-            .setPlaceholder('Coloque a descrição que irá exibir')
+            .setLabel('descripción del RPC')
+            .setPlaceholder('pon la descripción que se mostrará')
             .setStyle(TextInputStyle.Paragraph)
             .setRequired(true);
 
@@ -284,7 +284,7 @@ async function handleAdminRpcAction(interaction, action, targetUserId) {
 async function handleAdminRpcConfigModal(interaction, targetUserId) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
@@ -296,7 +296,7 @@ async function handleAdminRpcConfigModal(interaction, targetUserId) {
         new URL(imageUrl);
     } catch (error) {
         await interaction.reply({
-            content: '**Error:** O link da imagem fornecido não é válido.',
+            content: '**Error:** el enlace de la imagen no es válido.',
             ephemeral: true
         });
         return true;
@@ -304,7 +304,7 @@ async function handleAdminRpcConfigModal(interaction, targetUserId) {
 
     if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
         await interaction.reply({
-            content: '**Error:** O link da imagem deve começar com http:// ou https://',
+            content: '**Error:** el enlace debe empezar por http:// ou https://',
             ephemeral: true
         });
         return true;
@@ -322,7 +322,7 @@ async function handleAdminRpcConfigModal(interaction, targetUserId) {
     await interaction.deferUpdate();
     await showAdminRpcPanel(interaction, targetUserId);
     await interaction.followUp({
-        content: '**Configuración salva com éxito!**',
+        content: '**Configuración salva con éxito!**',
         ephemeral: true
     });
 
@@ -343,7 +343,7 @@ async function handleAdminRpcBotoesPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar Botões RPC - ${targetUser?.username || 'Usuario'}\n\n**Botões criados**: \`${buttonCount}/2\``
+                    content: `# gestionar Botões RPC - ${targetUser?.username || 'Usuario'}\n\n**botones creados**: \`${buttonCount}/2\``
                 })
             )
             .setThumbnailAccessory(
@@ -363,7 +363,7 @@ async function handleAdminRpcBotoesPanel(interaction, targetUserId) {
     if (buttonCount > 0) {
         const selectMenu = new StringSelectMenuBuilder()
             .setCustomId(`admin_rpc_editar_botao_select_${targetUserId}`)
-            .setPlaceholder('Selecione um botão para editar...');
+            .setPlaceholder('selecciona un botón para editar...');
 
         buttons.forEach((btn, index) => {
             selectMenu.addOptions(
@@ -383,19 +383,19 @@ async function handleAdminRpcBotoesPanel(interaction, targetUserId) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_criar_botao_${targetUserId}`)
-                .setLabel('Criar Botão')
+                .setLabel('crear botón')
                 .setEmoji(`${Emojis.get('button')}`)
                 .setStyle(3)
                 .setDisabled(buttonCount >= 2),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_remover_botao_${targetUserId}`)
-                .setLabel('Eliminar Botão')
+                .setLabel('eliminar botón')
                 .setEmoji(`${Emojis.get('lixeira')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_resetar_botoes_${targetUserId}`)
-                .setLabel('Resetar Configs')
+                .setLabel('restablecer configs')
                 .setEmoji(`${Emojis.get('resetar')}`)
                 .setStyle(4)
                 .setDisabled(buttonCount === 0)
@@ -430,7 +430,7 @@ async function handleAdminRpcTempoPanel(interaction, targetUserId) {
         new SectionBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder({
-                    content: `# Gerenciar Tempo RPC - ${targetUser?.username || 'Usuario'}\n\n**Tempo atual**: ${timeDisplay}`
+                    content: `# gestionar tiempo RPC - ${targetUser?.username || 'Usuario'}\n\n**tiempo actual**: ${timeDisplay}`
                 })
             )
             .setThumbnailAccessory(
@@ -451,12 +451,12 @@ async function handleAdminRpcTempoPanel(interaction, targetUserId) {
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_adicionar_tempo_${targetUserId}`)
-                .setLabel('Adicionar Tempo')
+                .setLabel('añadir tiempo')
                 .setEmoji(`${Emojis.get('time')}`)
                 .setStyle(3),
             new ButtonBuilder()
                 .setCustomId(`admin_rpc_remover_tempo_${targetUserId}`)
-                .setLabel('Eliminar Tempo')
+                .setLabel('eliminar Tempo')
                 .setEmoji(`${Emojis.get('time')}`)
                 .setStyle(4),
             new ButtonBuilder()
@@ -483,7 +483,7 @@ async function handleAdminRpcTempoPanel(interaction, targetUserId) {
 async function handleAdminRpcTempoAction(interaction, action, targetUserId) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
@@ -491,7 +491,7 @@ async function handleAdminRpcTempoAction(interaction, action, targetUserId) {
 
     const modal = new ModalBuilder()
         .setCustomId(`modal_admin_rpc_tempo_${action}_${targetUserId}`)
-        .setTitle(`${action === 'adicionar' ? 'Adicionar' : action === 'eliminar' ? 'Eliminar' : 'Setar'} Tempo`);
+        .setTitle(`${action === 'adicionar' ? 'Adicionar' : action === 'eliminar' ? 'eliminar' : 'Setar'} Tempo`);
 
     const timeInput = new TextInputBuilder()
         .setCustomId('time_value')
@@ -511,7 +511,7 @@ async function handleAdminRpcTempoAction(interaction, action, targetUserId) {
 async function handleAdminRpcTempoModal(interaction, action, targetUserId) {
     if (!config.ownerId.includes(interaction.user.id)) {
         await interaction.reply({
-            content: 'Solo administradores podem usar esta função!',
+            content: 'solo los administradores pueden usar esta función!',
             ephemeral: true
         });
         return true;
@@ -573,7 +573,7 @@ async function handleAdminRpcTempoModal(interaction, action, targetUserId) {
         
         if (newTimestamp > now) {
             await interaction.reply({
-                content: '**Error:** Não é possível eliminar mais tempo do que o usuario possui!',
+                content: '**Error:** Não é possível eliminar mais tempo do que el usuario possui!',
                 ephemeral: true
             });
             return true;
@@ -590,7 +590,7 @@ async function handleAdminRpcTempoModal(interaction, action, targetUserId) {
     await interaction.deferUpdate();
     await handleAdminRpcTempoPanel(interaction, targetUserId);
     await interaction.followUp({
-        content: `**Tempo ${action === 'adicionar' ? 'adicionado' : action === 'eliminar' ? 'removido' : 'setado'} com éxito!**`,
+        content: `**Tempo ${action === 'adicionar' ? 'adicionado' : action === 'eliminar' ? 'removido' : 'setado'} con éxito!**`,
         ephemeral: true
     });
 

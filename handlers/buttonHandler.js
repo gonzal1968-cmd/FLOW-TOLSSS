@@ -284,7 +284,7 @@ async function handlePainelButtons(interaction) {
         }
 
         const { isFerramentaEmManutencao } = require('../Functions/maintenanceManager');
-        const config = require('../config.json');
+        const config = require('../Functions/configLoader');
         const isOwner = config.ownerId.includes(interaction.user.id);
 
         if (isFerramentaEmManutencao('clonar_servidor') && !isOwner) {

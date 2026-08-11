@@ -1,7 +1,7 @@
 const { ContainerBuilder, SectionBuilder, TextDisplayBuilder, ThumbnailBuilder, SeparatorBuilder, SeparatorSpacingSize, ActionRowBuilder, ButtonBuilder, ModalBuilder, TextInputBuilder, TextInputStyle, MessageFlags, UserSelectMenuBuilder, LabelBuilder } = require('discord.js');
 const { getUserRichConfig, startRichPresence, stopRichPresence, isRichPresenceActive } = require('./richPresenceManager');
 const { Emojis } = require('../DataBaseJson');
-const config = require('../config.json');
+const config = require('./configLoader');
 
 async function handleAdminRpcButton(interaction) {
     if (!config.ownerId.includes(interaction.user.id)) {

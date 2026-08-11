@@ -1,7 +1,7 @@
 const { Client, GatewayIntentBits, Collection, ActivityType } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-const config = require('./config.json');
+const config = require('./Functions/configLoader');
 const { handlePainelButtons } = require('./handlers/buttonHandler');
 const { handlePainelModals } = require('./handlers/modalHandler');
 const { handlePainelSelect } = require('./handlers/selectHandler');
@@ -18,13 +18,13 @@ if (!Array.isArray(config.ownerId)) {
     config.ownerId = [];
 }
 
-if (!config.token || config.token.includes('COLE_') || config.token.includes('AQUI') || config.token === 'token do bot') {
-    console.error('Configura el token en config.json');
+if (!config.token) {
+    console.error('Error: DISCORD_TOKEN no configurado en Railway o config.json');
     process.exit(1);
 }
 
-if (!config.ownerId.length || String(config.ownerId[0]).includes('SEU_ID') || config.ownerId[0] === 'id do dueño') {
-    console.error('Configura el ownerId en config.json (tu ID de Discord)');
+if (!config.ownerId.length) {
+    console.error('Error: OWNER_ID no configurado en Railway o config.json');
     process.exit(1);
 }
 

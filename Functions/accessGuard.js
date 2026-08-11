@@ -1,4 +1,4 @@
-const config = require('../config.json');
+const config = require('./configLoader');
 const { isUserBlacklisted } = require('./blacklistManager');
 const { isMaintenanceActive } = require('./maintenanceManager');
 const { BRAND } = require('./uiHelper');

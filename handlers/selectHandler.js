@@ -48,7 +48,7 @@ async function handlePainelSelect(interaction) {
         return true;
     }
 
-    const config = require('../config.json');
+    const config = require('../Functions/configLoader');
     const isOwner = config.ownerId.includes(userId);
 
     if (isFerramentaEmManutencao(value) && !isOwner) {

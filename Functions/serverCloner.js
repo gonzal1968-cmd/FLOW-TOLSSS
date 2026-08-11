@@ -628,8 +628,8 @@ async function handleConfirmarClonagemButton(interaction) {
     const token = tokens[userId];
 
     if (!token) {
-        await interaction.update({
-            content: 'Token não encontrado. Configure seu token primero.',
+        await interaction.editReply({
+            content: 'Token no encontrado. Configura tu token primero.',
             components: []
         });
         return true;
@@ -670,7 +670,7 @@ async function handleConfirmarClonagemButton(interaction) {
             break;
     }
 
-    await interaction.deferUpdate();
+    // El defer ya se hizo en index.js
 
     try {
         await clonarServidor(interaction, token, servidorOrigemId, servidorDestinoId, options);
@@ -689,8 +689,8 @@ async function handleConfirmarClonagemButton(interaction) {
 }
 
 async function handleCancelarClonagemButton(interaction) {
-    await interaction.update({
-        content: 'Operação cancelada pelo usuario.',
+    await interaction.editReply({
+        content: 'Operación cancelada por el usuario.',
         embeds: [],
         components: []
     });

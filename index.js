@@ -146,48 +146,53 @@ client.on('interactionCreate', async interaction => {
 
     if (interaction.isButton()) {
         try {
+            // Defer update de inmediato para evitar timeout de 3 segundos
+            if (!interaction.deferred && !interaction.replied) {
+                await interaction.deferUpdate().catch(() => {});
+            }
             await handlePainelButtons(interaction);
         } catch (error) {
-            console.error(error);
+            console.error('Error en botón:', error);
         }
     }
 
     if (interaction.isModalSubmit()) {
         try {
+            // No hacemos deferUpdate aquí porque muchos modales muestran otros modales o necesitan responder con deferReply
             await handlePainelModals(interaction);
         } catch (error) {
-            console.error(error);
+            console.error('Error en modal:', error);
         }
     }
 
     if (interaction.isStringSelectMenu()) {
-        if (interaction.customId === 'flow_tools_category_select') {
-            try {
+        try {
+            if (!interaction.deferred && !interaction.replied) {
+                await interaction.deferUpdate().catch(() => {});
+            }
+            
+            if (interaction.customId === 'flow_tools_category_select') {
                 const categoryId = interaction.values[0];
                 const { createCategoriaPanel } = require('./Functions/funcoesPanel');
-                await interaction.update(createCategoriaPanel(interaction, categoryId));
-            } catch (error) {
-                console.error(error);
+                await interaction.editReply(createCategoriaPanel(interaction, categoryId));
+                return;
             }
-            return;
-        }
-        if (interaction.customId === 'funcoes_select') {
-            await handlePainelSelect(interaction);
-            return;
-        }
-        if (interaction.customId === 'select_log_config') {
-            await handlePainelSelect(interaction);
-            return;
-        }
-        if (interaction.customId === 'gerenciar_ferramenta_manutencao') {
-            const { handleGerenciarFerramentaManutencaoSelect } = require('./handlers/selectHandler');
-            await handleGerenciarFerramentaManutencaoSelect(interaction);
-            return;
-        }
-        if (interaction.customId === 'rpc_editar_botao_select') {
-            const { handleRpcEditarBotaoSelect } = require('./handlers/selectHandler');
-            await handleRpcEditarBotaoSelect(interaction);
-            return;
+            if (interaction.customId === 'funcoes_select' || interaction.customId === 'select_log_config') {
+                await handlePainelSelect(interaction);
+                return;
+            }
+            if (interaction.customId === 'gerenciar_ferramenta_manutencao') {
+                const { handleGerenciarFerramentaManutencaoSelect } = require('./handlers/selectHandler');
+                await handleGerenciarFerramentaManutencaoSelect(interaction);
+                return;
+            }
+            if (interaction.customId === 'rpc_editar_botao_select') {
+                const { handleRpcEditarBotaoSelect } = require('./handlers/selectHandler');
+                await handleRpcEditarBotaoSelect(interaction);
+                return;
+            }
+        } catch (error) {
+            console.error('Error en menú de selección:', error);
         }
     }
 });

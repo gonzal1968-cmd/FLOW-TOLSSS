@@ -13,6 +13,9 @@ const { handleLogsConfigModal } = require('../Eventos/logsConfig');
 const { handleDivulgacaoConfigModal, handleDivulgacaoContentModal, handleDivulgacaoEmbedModal, handleDivulgacaoBotoesModal } = require('../Functions/divulgationSystem');
 
 async function handlePainelModals(interaction) {
+    // El defer se maneja dentro de cada modal si es necesario, 
+    // ya que algunos modales pueden querer responder de forma diferente.
+
     if (interaction.customId === 'modal_painel_token') {
         return await handlePainelTokenModal(interaction);
     }

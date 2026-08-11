@@ -34,9 +34,7 @@ async function handlePainelSelect(interaction) {
 
     const value = interaction.values[0];
 
-    if (value !== 'alternar_status' && value !== 'extrair_mensagens' && value !== 'flodar_canais' && value !== 'divulgacao' && value !== 'farm_call' && value !== 'limpar_mensagens_servidores' && value !== 'clonar_site' && value !== 'limpar_servidores' && value !== 'limpar_dms' && value !== 'backup_mensagens' && value !== 'sair_de_grupos' && value !== 'rich_presence' && value !== 'remover_oauth2' && value !== 'auto_bump') {
-        await interaction.deferReply({ ephemeral: true });
-    }
+    // El defer ya se hizo en index.js para evitar el timeout de 3 segundos
 
     const userId = interaction.user.id;
     const tokens = loadTokens();
@@ -67,9 +65,7 @@ async function handlePainelSelect(interaction) {
     if (value !== 'alternar_status' && value !== 'auto_bump' && value !== 'rich_presence') {
         const activeFunction = hasAnyActiveExecution(userId, ['statusRotator']);
         if (activeFunction) {
-            if (!interaction.deferred && !interaction.replied) {
-                await interaction.deferReply({ ephemeral: true });
-            }
+
             const replyMethod = interaction.deferred ? 'editReply' : 'followUp';
             await interaction[replyMethod]({
                 content: 'Tranquilo, ya estás ejecutando una función!\n-# espera a que la ejecución se detenga, para usar otra herramienta.',

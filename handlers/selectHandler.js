@@ -34,7 +34,7 @@ async function handlePainelSelect(interaction) {
 
     const value = interaction.values[0];
 
-    if (value !== 'alternar_status' && value !== 'extrair_mensagens' && value !== 'flodar_canais' && value !== 'divulgacao' && value !== 'farm_call' && value !== 'limpar_mensagens_servidores' && value !== 'clonar_site' && value !== 'limpar_servidores' && value !== 'limpar_dms' && value !== 'backup_mensagens' && value !== 'sair_de_grupos' && value !== 'rich_presence' && value !== 'remover_oauth2' && value !== 'auto_bump' && value !== 'criar_servidor_ia') {
+    if (value !== 'alternar_status' && value !== 'extrair_mensagens' && value !== 'flodar_canais' && value !== 'divulgacao' && value !== 'farm_call' && value !== 'limpar_mensagens_servidores' && value !== 'clonar_site' && value !== 'limpar_servidores' && value !== 'limpar_dms' && value !== 'backup_mensagens' && value !== 'sair_de_grupos' && value !== 'rich_presence' && value !== 'remover_oauth2' && value !== 'auto_bump') {
         await interaction.deferReply({ ephemeral: true });
     }
 
@@ -118,9 +118,6 @@ async function handlePainelSelect(interaction) {
             const { showAutoBumpPanel } = require('../Functions/autoBumpHandler');
             return await showAutoBumpPanel(interaction);
         
-        case 'criar_servidor_ia':
-            const { handleAiServerCreatorSelect } = require('../Functions/aiServerCreator');
-            return await handleAiServerCreatorSelect(interaction);
     }
 }
 

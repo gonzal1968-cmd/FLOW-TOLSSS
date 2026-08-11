@@ -799,8 +799,7 @@ async function handleDivulgacaoVoltarButton(interaction) {
             new StringSelectMenuOptionBuilder().setLabel('Backup Mensajes').setDescription('Gera transcript de mensajes da DM').setValue('backup_mensagens').setEmoji(`${Emojis.get(`backup`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Eliminar OAuth2').setDescription('Remova todas as verificações de Auth da sua cuenta').setValue('remover_oauth2').setEmoji(`${Emojis.get(`nuvemNegative`)}`),
             new StringSelectMenuOptionBuilder().setLabel('Rich Presence').setDescription('Configure seu status personalizado com RPC').setValue('rich_presence').setEmoji(`${Emojis.get(`rich`)}`),
-            new StringSelectMenuOptionBuilder().setLabel('Auto Bump').setDescription('Sistema automático de bump a cada 2 horas').setValue('auto_bump').setEmoji(`${Emojis.get('time')}`),
-            new StringSelectMenuOptionBuilder().setLabel('Criar Servidor com IA').setDescription('Crie um servidor usando inteligência artificial').setValue('criar_servidor_ia').setEmoji(`${Emojis.get('configurar') || '🤖'}`)
+            new StringSelectMenuOptionBuilder().setLabel('Auto Bump').setDescription('Sistema automático de bump a cada 2 horas').setValue('auto_bump').setEmoji(`${Emojis.get('time')}`)
                 );
 
     container.addActionRowComponents(

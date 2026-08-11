@@ -226,16 +226,6 @@ async function handlePainelModals(interaction) {
         return await handleAdminRpcTempoModal(interaction, action, targetUserId);
     }
 
-    if (interaction.customId === 'modal_ai_server_creator') {
-        const { handleAiServerCreatorModal } = require('../Functions/aiServerCreator');
-        return await handleAiServerCreatorModal(interaction);
-    }
-
-    if (interaction.customId === 'modal_ai_server_aperfeicoar') {
-        const { handleAiServerAperfeicoarModal } = require('../Functions/aiServerCreator');
-        return await handleAiServerAperfeicoarModal(interaction);
-    }
-
     return false;
 }
 

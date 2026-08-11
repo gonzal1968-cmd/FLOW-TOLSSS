@@ -54,7 +54,7 @@ const CATEGORIES = {
             { id: 'limpar_mensagens_servidores', label: 'Limpiar Chat', desc: 'Limpia msgs en servers', emoji: 'limpeza', fb: '🧹' },
             { id: 'farm_call', label: 'Farm Call', desc: 'Permanece en llamada automáticamente', emoji: 'conectar', fb: '🔊' },
             { id: 'clonar_servidor', label: 'Clonar Server', desc: 'Clona la estructura de un server', emoji: 'clonar', fb: '📋', isButton: true },
-            { id: 'criar_servidor_ia', label: 'Server con IA', desc: 'Crea server vía IA', emoji: 'confugurar', fb: '🤖' },
+            
             { id: 'auto_bump', label: 'Auto Bump', desc: 'Bump automático cada 2h', emoji: 'time', fb: '⏰' }
         ]
     },

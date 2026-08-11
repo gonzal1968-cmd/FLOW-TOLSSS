@@ -670,7 +670,7 @@ async function handleConfirmarClonagemButton(interaction) {
             break;
     }
 
-    // El defer ya se hizo en index.js
+    await interaction.deferUpdate();
 
     try {
         await clonarServidor(interaction, token, servidorOrigemId, servidorDestinoId, options);

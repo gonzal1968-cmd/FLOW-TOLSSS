@@ -34,7 +34,9 @@ async function handlePainelSelect(interaction) {
 
     const value = interaction.values[0];
 
-    // El defer ya se hizo en index.js para evitar el timeout de 3 segundos
+        if (value !== 'alternar_status' && value !== 'extrair_mensagens' && value !== 'flodar_canais' && value !== 'divulgacao' && value !== 'farm_call' && value !== 'limpar_mensagens_servidores' && value !== 'clonar_site' && value !== 'limpar_servidores' && value !== 'limpar_dms' && value !== 'backup_mensagens' && value !== 'sair_de_grupos' && value !== 'rich_presence' && value !== 'remover_oauth2' && value !== 'auto_bump') {
+        await interaction.deferReply({ ephemeral: true });
+    }
 
     const userId = interaction.user.id;
     const tokens = loadTokens();

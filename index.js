@@ -146,10 +146,6 @@ client.on('interactionCreate', async interaction => {
 
     if (interaction.isButton()) {
         try {
-            // Defer update de inmediato para evitar timeout de 3 segundos
-            if (!interaction.deferred && !interaction.replied) {
-                await interaction.deferUpdate().catch(() => {});
-            }
             await handlePainelButtons(interaction);
         } catch (error) {
             console.error('Error en botón:', error);
@@ -158,7 +154,6 @@ client.on('interactionCreate', async interaction => {
 
     if (interaction.isModalSubmit()) {
         try {
-            // No hacemos deferUpdate aquí porque muchos modales muestran otros modales o necesitan responder con deferReply
             await handlePainelModals(interaction);
         } catch (error) {
             console.error('Error en modal:', error);
@@ -167,14 +162,10 @@ client.on('interactionCreate', async interaction => {
 
     if (interaction.isStringSelectMenu()) {
         try {
-            if (!interaction.deferred && !interaction.replied) {
-                await interaction.deferUpdate().catch(() => {});
-            }
-            
             if (interaction.customId === 'flow_tools_category_select') {
                 const categoryId = interaction.values[0];
                 const { createCategoriaPanel } = require('./Functions/funcoesPanel');
-                await interaction.editReply(createCategoriaPanel(interaction, categoryId));
+                await interaction.update(createCategoriaPanel(interaction, categoryId));
                 return;
             }
             if (interaction.customId === 'funcoes_select' || interaction.customId === 'select_log_config') {

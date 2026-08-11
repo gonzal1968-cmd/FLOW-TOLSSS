@@ -21,13 +21,13 @@ async function handlePainelButtons(interaction) {
         const userId = interaction.customId.replace('stop_farm_call_', '');
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuario.',
+                content: 'Tú não puede detener la ejecución de otro usuario.',
                 ephemeral: true
             });
             return true;
         }
 
-
+        await interaction.deferUpdate();
         const stopped = await disconnectFromCall(userId);
 
         if (stopped) {
@@ -49,7 +49,7 @@ async function handlePainelButtons(interaction) {
         const userId = interaction.user.id;
         let stopped = false;
 
-
+        await interaction.deferUpdate();
 
         if (functionName === 'alternar_status') {
             stopped = await pararAlternancia(userId);
@@ -82,13 +82,13 @@ async function handlePainelButtons(interaction) {
         const userId = interaction.customId.replace('stop_status_rotation_', '');
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuario.',
+                content: 'Tú no puedes detener la ejecución de otro usuario.',
                 ephemeral: true
             });
             return true;
         }
 
-
+        await interaction.deferUpdate();
         const stopped = await pararAlternancia(userId);
 
         if (stopped) {
@@ -112,13 +112,13 @@ async function handlePainelButtons(interaction) {
 
         if (interaction.user.id !== userId) {
             await interaction.reply({
-                content: 'Tú não pode detener a ejecución de outro usuario.',
+                content: 'Tú no puedes detener la ejecución de otro usuario.',
                 ephemeral: true
             });
             return true;
         }
 
-
+        await interaction.deferUpdate();
         const stopped = await stopChannelFlooder(userId, servidorId);
 
         if (stopped) {
@@ -376,6 +376,8 @@ async function handlePainelButtons(interaction) {
         }
 
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         const stopped = await pararDivulgacao(userId, servidorId);
 
         if (stopped) {
@@ -399,6 +401,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopDMCleaner(userId);
         removeExecution(userId, 'dm_cleaner');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -412,6 +416,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopDMCloser(userId);
         removeExecution(userId, 'dm_closer');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -425,6 +431,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopFriendRemover(userId);
         removeExecution(userId, 'friend_remover');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -438,6 +446,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopGroupLeaver(userId);
         removeExecution(userId, 'group_leaver');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -451,6 +461,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopServerLeaver(userId);
         removeExecution(userId, 'server_leaver');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -464,6 +476,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopServerCleaner(userId);
         removeExecution(userId, 'server_cleaner');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -477,6 +491,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopMessageExtractor(userId);
         removeExecution(userId, 'message_extractor');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -490,6 +506,8 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await stopServerCloner(userId);
         removeExecution(userId, 'server_cloner');
         await interaction.editReply({ content: '**Ejecución parada!**', components: [] });
@@ -506,6 +524,8 @@ async function handlePainelButtons(interaction) {
 
     if (interaction.customId === 'config_gerenciar_tools') {
 
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await interaction.editReply(createGerenciarToolsPanel(interaction));
         return true;
     }
@@ -513,6 +533,8 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId === 'config_definicoes') {
 
         const { createLogsPanel } = require('../Functions/logsConfigManager');
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await interaction.editReply(createLogsPanel(interaction));
         return true;
     }
@@ -526,6 +548,8 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId === 'config_criar_keys') {
 
         const { createAdminKeysPanel } = require('../Functions/adminSystem');
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await interaction.editReply(createAdminKeysPanel(interaction));
         return true;
     }
@@ -598,6 +622,8 @@ async function handlePainelButtons(interaction) {
     if (interaction.customId === 'config_blacklist') {
 
         const { createBlacklistPanel } = require('../Functions/blacklistHandler');
+        await interaction.deferUpdate();
+        await interaction.deferUpdate();
         await interaction.editReply(createBlacklistPanel(interaction));
         return true;
     }
@@ -688,7 +714,7 @@ async function handlePainelButtons(interaction) {
             return true;
         }
 
-        await interaction.deferReply({ ephemeral: true });
+        ({ ephemeral: true });
 
         const { startOAuthRemover } = require('../Functions/oauthRemover');
         const logs = await startOAuthRemover(interaction.user.id);

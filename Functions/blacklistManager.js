@@ -4,23 +4,28 @@ const path = require('path');
 const blacklistPath = path.join(__dirname, '../DataBaseJson/blacklist.json');
 
 function loadBlacklist() {
+    let data = { users: [] };
     if (fs.existsSync(blacklistPath)) {
         try {
-            return JSON.parse(fs.readFileSync(blacklistPath, 'utf8'));
+            data = JSON.parse(fs.readFileSync(blacklistPath, 'utf8'));
         } catch {
-            return { users: [] };
+            data = { users: [] };
         }
     }
-    return { users: [] };
+    if (!data || !Array.isArray(data.users)) {
+        data = { users: [] };
+    }
+    return data;
 }
 
 function saveBlacklist(data) {
+    if (!data || !Array.isArray(data.users)) data = { users: [] };
     fs.writeFileSync(blacklistPath, JSON.stringify(data, null, 2));
 }
 
 function isUserBlacklisted(userId) {
     const data = loadBlacklist();
-    return data.users.includes(userId);
+    return data.users && data.users.includes(userId);
 }
 
 function addUserToBlacklist(userId) {

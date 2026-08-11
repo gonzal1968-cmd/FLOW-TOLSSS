@@ -10,15 +10,22 @@ function loadMaintenanceConfig() {
         return configCache;
     }
     
+    let config = { manutencaoGeral: false, herramientasEmManutencao: [] };
     if (fs.existsSync(configPath)) {
         try {
-            configCache = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-            return configCache;
+            config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
         } catch (error) {
-            return { manutencaoGeral: false, ferramentasEmManutencao: [] };
+            config = { manutencaoGeral: false, herramientasEmManutencao: [] };
         }
     }
-    return { manutencaoGeral: false, ferramentasEmManutencao: [] };
+    if (!config || !Array.isArray(config.herramientasEmManutencao)) {
+        config = { 
+            manutencaoGeral: config?.manutencaoGeral || false, 
+            herramientasEmManutencao: config?.ferramentasEmManutencao || [] 
+        };
+    }
+    configCache = config;
+    return configCache;
 }
 
 function saveMaintenanceConfig(config) {
@@ -48,29 +55,29 @@ function getTotalFerramentas() {
 
 function getFerramentasEmManutencao() {
     const config = loadMaintenanceConfig();
-    return config.ferramentasEmManutencao ? config.ferramentasEmManutencao.length : 0;
+    return config.herramientasEmManutencao ? config.herramientasEmManutencao.length : 0;
 }
 
 function isFerramentaEmManutencao(ferramentaId) {
     const config = loadMaintenanceConfig();
-    return config.ferramentasEmManutencao && config.ferramentasEmManutencao.includes(ferramentaId);
+    return config.herramientasEmManutencao && config.herramientasEmManutencao.includes(ferramentaId);
 }
 
 function toggleFerramentaManutencao(ferramentaId) {
     const config = loadMaintenanceConfig();
-    if (!config.ferramentasEmManutencao) {
-        config.ferramentasEmManutencao = [];
+    if (!config.herramientasEmManutencao) {
+        config.herramientasEmManutencao = [];
     }
     
-    const index = config.ferramentasEmManutencao.indexOf(ferramentaId);
+    const index = config.herramientasEmManutencao.indexOf(ferramentaId);
     if (index > -1) {
-        config.ferramentasEmManutencao.splice(index, 1);
+        config.herramientasEmManutencao.splice(index, 1);
     } else {
-        config.ferramentasEmManutencao.push(ferramentaId);
+        config.herramientasEmManutencao.push(ferramentaId);
     }
     
     saveMaintenanceConfig(config);
-    return config.ferramentasEmManutencao.includes(ferramentaId);
+    return config.herramientasEmManutencao.includes(ferramentaId);
 }
 
 function getAllFerramentas() {
@@ -91,8 +98,7 @@ function getAllFerramentas() {
         { id: 'backup_mensagens', label: 'Backup Mensajes', description: 'Gera transcript de mensajes da DM' },
         { id: 'remover_oauth2', label: 'Eliminar OAuth2', description: 'Remove todas as verificações de Auth' },
         { id: 'rich_presence', label: 'Rich Presence', description: 'Configure seu status personalizado com RPC' },
-        { id: 'auto_bump', label: 'Auto Bump', description: 'Sistema automático de bump a cada 2 horas' },
-        { id: 'criar_servidor_ia', label: 'Criar Servidor com IA', description: 'Crie um servidor usando inteligência artificial' }
+        { id: 'auto_bump', label: 'Auto Bump', description: 'Sistema automático de bump a cada 2 horas' }
     ];
 }
 
